@@ -33,12 +33,15 @@ export interface BlockUserResult {
 }
 
 /**
- * 取 window 上的 webpack chunk 数组
+ * 取 window 上的全部 webpack chunk 数组
  *
- * 抖音的 chunk 名形如 `webpackChunkdouyin_web`，不同站点可能不同，因此不做硬编码
+ * 抖音的 chunk 名形如 `webpackChunkdouyin_web`，直播页还会同时存在
+ * `webpackChunkpace`、`webpackChunkdouyin_live_v2` 等子应用 chunk，
+ * 拉黑函数未必在第一个 chunk 里，因此必须全部收集。
  */
-function getWebpackChunk(): any[] | null {
+function getWebpackChunkList(): any[][] {
   const win = unsafeWindow as any;
+  const chunkList: any[][] = [];
   const keyList = Object.keys(win);
   for (let index = 0; index < keyList.length; index++) {
     const key = keyList[index];
@@ -47,26 +50,22 @@ function getWebpackChunk(): any[] | null {
     }
     const chunk = win[key];
     if (Array.isArray(chunk) && typeof chunk.push === "function") {
-      return chunk;
+      chunkList.push(chunk);
     }
   }
-  return null;
+  return chunkList;
 }
 
 /**
- * 捕获 webpack 的 require
+ * 捕获单个 chunk 的 webpack require
  *
  * 往 chunk 数组里 push 一个空模块，webpack 的 jsonp 回调会把 `require` 当运行时参数传进来
  */
-function captureWebpackRequire(): WebpackRequire | null {
-  const chunk = getWebpackChunk();
-  if (!chunk) {
-    return null;
-  }
+function captureWebpackRequire(chunk: any[]): WebpackRequire | null {
   let req: any = null;
   try {
     chunk.push([
-      ["dy-lite-user-block-" + Date.now()],
+      ["dy-lite-user-block-" + Date.now() + "-" + Math.random()],
       {},
       (runtimeRequire: any) => {
         req = runtimeRequire;
@@ -78,18 +77,30 @@ function captureWebpackRequire(): WebpackRequire | null {
   return typeof req === "function" ? req : null;
 }
 
+/** 捕获所有 chunk 的 require */
+function captureWebpackRequireList(): WebpackRequire[] {
+  const reqList: WebpackRequire[] = [];
+  const chunkList = getWebpackChunkList();
+  for (let index = 0; index < chunkList.length; index++) {
+    const req = captureWebpackRequire(chunkList[index]);
+    if (req?.m) {
+      reqList.push(req);
+    }
+  }
+  return reqList;
+}
+
 export const DouYinUserBlock = {
-  /** 缓存下来的 webpack require */
-  $req: null as WebpackRequire | null,
+  /** 缓存下来的各 chunk 的 webpack require */
+  $reqList: [] as WebpackRequire[],
   /** 已定位到的官方拉黑函数 */
   $blockFunction: null as BlockUserFunction | null,
-  /** 取 webpack require（只在首次捕获，之后复用） */
-  getRequire() {
-    if (this.$req?.m) {
-      return this.$req;
+  /** 取所有 chunk 的 webpack require（默认复用缓存） */
+  getRequireList(refresh = false) {
+    if (refresh || this.$reqList.length === 0) {
+      this.$reqList = captureWebpackRequireList();
     }
-    this.$req = captureWebpackRequire();
-    return this.$req;
+    return this.$reqList;
   },
   /**
    * 定位抖音官方的拉黑函数
@@ -97,7 +108,7 @@ export const DouYinUserBlock = {
    * 不依赖易变的模块 id 与导出名：先按接口路径找出模块，
    * 再在它的导出里找函数体同样包含该路径的那一个。
    *
-   * 全量扫描成本不低，因此只在用户真正发起拉黑时才调用，不做启动预热。
+   * 每次调用都重新捕获 require，兼容拉黑函数所在分包延迟加载的情况。
    *
    * @returns 是否已定位到
    */
@@ -105,44 +116,47 @@ export const DouYinUserBlock = {
     if (typeof this.$blockFunction === "function") {
       return true;
     }
-    const req = this.getRequire();
-    const modules = req?.m;
-    if (!req || !modules) {
-      return false;
-    }
-    const moduleIdList = Object.keys(modules);
-    for (let index = 0; index < moduleIdList.length; index++) {
-      const moduleId = moduleIdList[index];
-      let moduleSource = "";
-      try {
-        moduleSource = String(modules[moduleId]);
-      } catch (error) {
+    const reqList = this.getRequireList(true);
+    for (let reqIndex = 0; reqIndex < reqList.length; reqIndex++) {
+      const req = reqList[reqIndex];
+      const modules = req.m;
+      if (!modules) {
         continue;
       }
-      if (moduleSource.indexOf(BLOCK_API_PATH) === -1) {
-        continue;
-      }
-      let moduleExports: any = null;
-      try {
-        moduleExports = req(moduleId);
-      } catch (error) {
-        continue;
-      }
-      if (moduleExports == null || typeof moduleExports !== "object") {
-        continue;
-      }
-      const exportKeyList = Object.keys(moduleExports);
-      for (let exportIndex = 0; exportIndex < exportKeyList.length; exportIndex++) {
-        const exportValue = moduleExports[exportKeyList[exportIndex]];
-        if (typeof exportValue !== "function") {
+      const moduleIdList = Object.keys(modules);
+      for (let index = 0; index < moduleIdList.length; index++) {
+        const moduleId = moduleIdList[index];
+        let moduleSource = "";
+        try {
+          moduleSource = String(modules[moduleId]);
+        } catch (error) {
           continue;
         }
-        if (String(exportValue).indexOf(BLOCK_API_PATH) === -1) {
+        if (moduleSource.indexOf(BLOCK_API_PATH) === -1) {
           continue;
         }
-        this.$blockFunction = exportValue as BlockUserFunction;
-        log.info("[拉黑] 已定位到抖音拉黑接口，模块 id：" + moduleId);
-        return true;
+        let moduleExports: any = null;
+        try {
+          moduleExports = req(moduleId);
+        } catch (error) {
+          continue;
+        }
+        if (moduleExports == null || typeof moduleExports !== "object") {
+          continue;
+        }
+        const exportKeyList = Object.keys(moduleExports);
+        for (let exportIndex = 0; exportIndex < exportKeyList.length; exportIndex++) {
+          const exportValue = moduleExports[exportKeyList[exportIndex]];
+          if (typeof exportValue !== "function") {
+            continue;
+          }
+          if (String(exportValue).indexOf(BLOCK_API_PATH) === -1) {
+            continue;
+          }
+          this.$blockFunction = exportValue as BlockUserFunction;
+          log.info(`[拉黑] 已定位到抖音拉黑接口，chunk ${reqIndex}，模块 id：${moduleId}`);
+          return true;
+        }
       }
     }
     return false;
