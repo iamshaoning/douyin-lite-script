@@ -289,6 +289,22 @@ export function isScriptNode($el: Element | null | undefined): boolean {
 const styleCache = new Map<string, HTMLStyleElement>();
 /** 样式元素 -> 引用计数 */
 const styleRefCount = new Map<HTMLStyleElement, number>();
+/** 文档根节点尚未创建时暂存待插入的样式 */
+let pendingStyleList: HTMLStyleElement[] = [];
+/** 等待文档根节点创建的观察器 */
+let pendingStyleObserver: MutationObserver | undefined;
+
+/** 把暂存的样式插入文档 */
+function flushPendingStyle() {
+  if (document.documentElement == null || pendingStyleList.length === 0) {
+    return;
+  }
+  const $target = document.head ?? document.documentElement;
+  pendingStyleList.forEach(($style) => $target.appendChild($style));
+  pendingStyleList = [];
+  pendingStyleObserver?.disconnect();
+  pendingStyleObserver = undefined;
+}
 
 /**
  * 在 `head` 末尾添加一个 `<style>`
@@ -301,7 +317,7 @@ export function addStyle(cssText: string): HTMLStyleElement {
   }
   const $cached = styleCache.get(cssText);
   if ($cached != null) {
-    if ($cached.isConnected) {
+    if ($cached.isConnected || pendingStyleList.includes($cached)) {
       styleRefCount.set($cached, (styleRefCount.get($cached) ?? 1) + 1);
       return $cached;
     }
@@ -315,6 +331,15 @@ export function addStyle(cssText: string): HTMLStyleElement {
   const $document = document;
   if ($document.head) {
     $document.head.appendChild($style);
+  } else if ($document.documentElement == null) {
+    // document-start 注入时可能还没有 <html>，先暂存，等根节点出现后再插入
+    pendingStyleList.push($style);
+    if (pendingStyleObserver == null) {
+      pendingStyleObserver = new MutationObserver(() => {
+        flushPendingStyle();
+      });
+      pendingStyleObserver.observe($document, { childList: true, subtree: true });
+    }
   } else if ($document.documentElement.childNodes.length === 0) {
     $document.documentElement.appendChild($style);
   } else {
@@ -335,6 +360,7 @@ export function removeStyle($el: Element | null | undefined) {
   if ($el == null) {
     return;
   }
+  pendingStyleList = pendingStyleList.filter(($item) => $item !== $el);
   const styleEl = $el as HTMLStyleElement;
   const count = styleRefCount.get(styleEl);
   if (count == null) {

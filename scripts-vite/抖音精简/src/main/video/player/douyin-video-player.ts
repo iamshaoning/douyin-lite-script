@@ -579,68 +579,171 @@ export const DouYinVideoPlayer = {
   /**
    * 指定视频清晰度
    *
-   * 抖音的清晰度读取自 sessionStorage，所以这里需要定时写入
+   * 直接操作播放器自带的清晰度菜单：按档位像素高度匹配可用项，
+   * 当前视频不支持目标档位时自动选择较低档位，均不可用时使用智能。
+   * 用户手动点过清晰度后不再自动接管该播放器。
    *
    * @param mode 清晰度
    */
   chooseQuality(mode = 0) {
     log.info("选择视频清晰度: " + mode);
-    const QualitySessionKey = "MANUAL_SWITCH";
-    const definition: {
-      done: number;
-      gearClarity: string;
-      gearName: string;
-      gearType: number;
-      qualityType?: number;
-    }[] = [
-      { done: 1, gearClarity: "20", gearName: "超清 4K", gearType: -2, qualityType: 72 },
-      { done: 1, gearClarity: "10", gearName: "超清 2K", gearType: -1, qualityType: 7 },
-      { done: 1, gearClarity: "5", gearName: "高清 1080P", gearType: 1, qualityType: 2 },
-      { done: 1, gearClarity: "4", gearName: "高清 720P", gearType: 2, qualityType: 15 },
-      { done: 1, gearClarity: "3", gearName: "标清 540P", gearType: 3, qualityType: 21 },
-      { done: 1, gearClarity: "2", gearName: "极速", gearType: 4, qualityType: 21 },
-      { done: 1, gearClarity: "0", gearName: "智能", gearType: 0 },
-      { done: -999, gearClarity: "-999", gearName: "无", gearType: -999 },
-    ];
-    const choose = definition.find((item) => item.gearType === mode);
-    /** 抖音清晰度读取是来自session的 */
-    const setVideoQuality = function (value: string | object) {
-      unsafeWindow.sessionStorage.setItem(QualitySessionKey, typeof value === "string" ? value : JSON.stringify(value));
+    /** 设置项 -> 允许的最大像素高度（0 表示智能/自动） */
+    const maxHeightMap: Record<number, number> = {
+      [-2]: 2160,
+      [-1]: 1440,
+      0: 0,
+      1: 1080,
+      2: 720,
+      3: 540,
+      4: 360,
     };
-    if (!choose) {
-      DouYinVideoPlayer.$qualityApplied = false;
-      DouYinVideoPlayer.$qualityFailed = true;
-      log.error("该清晰度不存在: " + mode);
-      return;
-    }
-    if (choose.gearName === "无") {
-      // 选择「无」表示不使用该功能，不算失败
+    const maxHeight = maxHeightMap[mode];
+    if (maxHeight == null) {
+      // 「无」或未知档位，不使用该功能
       DouYinVideoPlayer.$qualityApplied = false;
       DouYinVideoPlayer.$qualityFailed = false;
       return;
     }
-    // 先写入一次并读回校验，确认这一步真的成功；功能自检也依赖这个结果
-    setVideoQuality(choose);
-    DouYinVideoPlayer.$qualityApplied =
-      unsafeWindow.sessionStorage.getItem(QualitySessionKey) === JSON.stringify(choose);
-    DouYinVideoPlayer.$qualityFailed = !DouYinVideoPlayer.$qualityApplied;
-    if (!DouYinVideoPlayer.$qualityApplied) {
-      log.error("设置当前视频的清晰度失败: " + choose.gearName);
-      return;
-    }
-    log.success("设置当前视频的清晰度: " + choose.gearName);
-    const intervalId = setInterval(() => {
-      setVideoQuality(choose);
-    }, 200);
-    const stopTimerId = setTimeout(() => {
-      clearInterval(intervalId);
-    }, 5 * 1000);
-    // 返回卸载函数，关闭开关或换页时立即停掉定时写入
-    return [
-      () => {
-        clearInterval(intervalId);
-        clearTimeout(stopTimerId);
+    /** 清晰度菜单按钮（不同版本播放器分别是 xg-icon / dy-icon） */
+    const MENU_SELECTOR = "xg-icon.xgplayer-playclarity-setting, dy-icon.douyin-player-playclarity-setting";
+    /** 菜单内的清晰度选项 */
+    const OPTION_SELECTOR = ".gear .virtual > .item";
+    /** 档位名称 -> 像素高度（没有像素标识时作为兜底） */
+    const namedHeights = new Map<string, number>([
+      ["2K", 1440],
+      ["4K", 2160],
+      ["8K", 4320],
+      ["高清", 1080],
+      ["清晰", 720],
+      ["流畅", 540],
+      ["极速", 360],
+      ["智能", 0],
+      ["自动", 0],
+    ]);
+    /** 解析档位高度 */
+    const getHeight = (label: string) => {
+      const pixels = /(\d{3,4})\s*P\b/i.exec(label);
+      if (pixels) return Number(pixels[1]);
+      const kilo = /\b([248])\s*K\b/i.exec(label);
+      return namedHeights.get(kilo ? `${kilo[1]}K` : label.trim()) ?? -1;
+    };
+    /** 是否可用（未禁用、非登录/会员/付费项） */
+    const isAvailable = ($item: HTMLElement) =>
+      !$item.matches('[disabled], [aria-disabled="true"], .disabled') &&
+      !$item.querySelector('.login, .loginV2, [aria-disabled="true"]') &&
+      !/登录|会员专享|付费/.test($item.textContent || "");
+    /** 元素是否可见（用于排除预加载的离屏播放器） */
+    const isVisible = ($el: Element) => {
+      const rect = $el.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return false;
+      const style = getComputedStyle($el);
+      return style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity || "1") > 0;
+    };
+    /** 获取当前正在观看的播放器的清晰度菜单 */
+    const getActiveMenu = (): HTMLElement | null => {
+      const getPlayer = ($menu: Element) =>
+        $menu.closest<HTMLElement>(".xgplayer, .douyin-player, .basePlayerContainer");
+      /** 播放器是否在视口内（排除预加载的离屏播放器） */
+      const isInViewport = ($player: HTMLElement) => {
+        const rect = $player.getBoundingClientRect();
+        return (
+          rect.width > 0 &&
+          rect.height > 0 &&
+          rect.bottom > 0 &&
+          rect.top < window.innerHeight &&
+          rect.right > 0 &&
+          rect.left < window.innerWidth
+        );
+      };
+      const $menuList = $$<HTMLElement>(MENU_SELECTOR).filter(($menu) => {
+        const $player = getPlayer($menu);
+        if ($player == null || $player.closest('[data-e2e="feed-live"]')) return false;
+        return isVisible($player) && isInViewport($player);
+      });
+      if ($menuList.length === 0) return null;
+      // 优先推荐流里当前正在观看的视频
+      const $activeMenu = $menuList.find(($menu) => $menu.closest('[data-e2e="feed-active-video"]'));
+      if ($activeMenu != null) return $activeMenu;
+      // 视频详情页
+      const $detailMenu = $menuList.find(($menu) => $menu.closest('[data-e2e="video-detail"]'));
+      if ($detailMenu != null) return $detailMenu;
+      // 其余页面（搜索等）优先正在播放的视频
+      for (const $menu of $menuList) {
+        const $video = getPlayer($menu)?.querySelector("video");
+        if ($video != null && !$video.paused) return $menu;
+      }
+      return $menuList[0] ?? null;
+    };
+    /** 每个菜单按钮的接管状态 */
+    const stateMap = new WeakMap<
+      Element,
+      { key: string; manual: boolean; target: string; attempts: number; retryAt: number }
+    >();
+    const getState = ($menu: Element) => {
+      const key =
+        Array.from($menu.classList).find((name) => name.includes("playclarity-setting-unique-")) ??
+        $menu.closest("[data-e2e-vid]")?.getAttribute("data-e2e-vid") ??
+        location.href;
+      let state = stateMap.get($menu);
+      if (state == null || state.key !== key) {
+        state = { key, manual: false, target: "", attempts: 0, retryAt: 0 };
+        stateMap.set($menu, state);
+      }
+      return state;
+    };
+    /** 应用清晰度 */
+    const apply = () => {
+      if (document.hidden) return;
+      const $menu = getActiveMenu();
+      if ($menu == null) return;
+      const state = getState($menu);
+      if (state.manual) return;
+      const $best = $$<HTMLElement>(OPTION_SELECTOR, $menu)
+        .filter(isAvailable)
+        .map(($item) => ({
+          $item,
+          height: getHeight(($item.textContent || "").trim()),
+          hdr: /HDR/i.test($item.textContent || ""),
+        }))
+        .filter(({ height }) => height >= 0 && height <= maxHeight)
+        .sort((a, b) => b.height - a.height || Number(a.hdr) - Number(b.hdr))[0];
+      if ($best == null) return;
+      if ($best.$item.classList.contains("selected")) {
+        DouYinVideoPlayer.$qualityApplied = true;
+        DouYinVideoPlayer.$qualityFailed = false;
+        return;
+      }
+      const label = ($best.$item.textContent || "").trim();
+      if (state.target !== label) {
+        state.target = label;
+        state.attempts = 0;
+        state.retryAt = 0;
+      }
+      if (state.attempts >= 3 || performance.now() < state.retryAt) return;
+      state.attempts++;
+      state.retryAt = performance.now() + 2500;
+      $best.$item.click();
+      DouYinVideoPlayer.$qualityApplied = true;
+      DouYinVideoPlayer.$qualityFailed = false;
+      log.success("设置当前视频的清晰度: " + label);
+    };
+    // 用户手动点过清晰度选项后，不再自动接管该播放器
+    const manualListener = DOMUtils.on(
+      document,
+      "click",
+      OPTION_SELECTOR,
+      (event, $item) => {
+        if (!event.isTrusted || $item == null) return;
+        const $menu = $item.closest<HTMLElement>(MENU_SELECTOR);
+        if ($menu == null || !isAvailable($item)) return;
+        getState($menu).manual = true;
       },
-    ];
+      { capture: true, overrideTarget: false }
+    );
+    const playingListener = DOMUtils.on(document, "playing", apply, { capture: true });
+    const visibilityListener = DOMUtils.on(document, "visibilitychange", apply);
+    apply();
+    const timer = window.setInterval(apply, 1000);
+    return [manualListener.off, playingListener.off, visibilityListener.off, () => window.clearInterval(timer)];
   },
 };

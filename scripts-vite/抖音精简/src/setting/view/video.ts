@@ -31,7 +31,7 @@ export const PanelVideoConfig: PanelContentConfig = {
             { text: "无", value: -999 },
           ],
           void 0,
-          "自行选择清晰度，切换后需刷新或等待播放器重新加载"
+          "优先使用所选清晰度。当前视频不支持时选择可用的较低档位，均不可用时使用智能。"
         ),
         UISwitch(
           "监听并关闭【长时间无操作，已暂停播放】弹窗",
