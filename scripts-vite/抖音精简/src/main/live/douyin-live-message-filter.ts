@@ -60,7 +60,7 @@ export const DouYinLiveMessageFilter = {
     /** 屏蔽用户uid（每行一个，# 开头为注释） */
     blacklist_uid: "",
     /** 屏蔽用户uid的编译缓存 */
-    blacklist: [] as string[],
+    blacklist: new Set<string>(),
     /** 设置面板中的屏蔽uid输入框，用于「屏蔽 TA」时回填 */
     $blacklistTextarea: null as HTMLTextAreaElement | null,
     /** 设置面板中的屏蔽规则输入框，用于划词「屏蔽该词」时回填 */
@@ -173,10 +173,12 @@ export const DouYinLiveMessageFilter = {
    * 支持换行、逗号、分号、空格分隔，# 开头的视为注释
    */
   compileBlacklist(rawBlacklist: string) {
-    return String(rawBlacklist || "")
-      .split(/[\s,;]+/)
-      .map((item) => item.trim())
-      .filter((item) => item && item.charAt(0) !== "#");
+    return new Set(
+      String(rawBlacklist || "")
+        .split(/[\s,;]+/)
+        .map((item) => item.trim())
+        .filter((item) => item && item.charAt(0) !== "#")
+    );
   },
   /**
    * 获取屏蔽用户uid（原始文本）
@@ -211,7 +213,7 @@ export const DouYinLiveMessageFilter = {
     if (!this.$data.blacklist_uid) {
       this.initBlacklist();
     }
-    if (this.$data.blacklist.includes(uid)) {
+    if (this.$data.blacklist.has(uid)) {
       return false;
     }
     const lines = String(this.$data.blacklist_uid || "")
@@ -309,7 +311,7 @@ export const DouYinLiveMessageFilter = {
     const lines: string[] = [
       `当前主播=${anchorId || "(未取到)"}`,
       `聊天区条目=${$itemList.length}`,
-      `开关 仅粉丝团=${this.$data.only_fans_club ? "开" : "关"} | 消费等级下限=${this.$data.min_pay_grade || "关"} | 屏蔽 uid=${this.$data.blacklist.length} 条 | 屏蔽规则=${this.$data.rule.length} 条`,
+      `开关 仅粉丝团=${this.$data.only_fans_club ? "开" : "关"} | 消费等级下限=${this.$data.min_pay_grade || "关"} | 屏蔽 uid=${this.$data.blacklist.size} 条 | 屏蔽规则=${this.$data.rule.length} 条`,
       "",
     ];
     if ($itemList.length === 0) {
@@ -341,7 +343,8 @@ export const DouYinLiveMessageFilter = {
       // 与 checkMessageFilter 中「仅显示当前主播粉丝团发言」的判定保持一致
       const isFansClub = level > 0 && (!anchorId || clubAnchorId === anchorId);
       const method = messageInst?.method ?? common.method;
-      const uid = this.getUserId(user);
+      const uidList = this.getUserIdList(user);
+      const uid = uidList[0] || "";
       const msgId = common.msg_id ?? common.msgId ?? common.msg_id_str ?? "-";
       // 粉丝团数据可能来自 protobuf 转换对象，序列化失败时不能拖垮整个诊断
       let fansClubText = "(无)";
@@ -354,7 +357,7 @@ export const DouYinLiveMessageFilter = {
         `#${dataIndex} [${isFansClub ? "粉丝团" : "非成员"}] ${content.slice(0, 60) || common.describe || "(无正文)"}`,
         `  消息 method=${method ?? "-"} | common.method=${common.method ?? "-"} | msgId=${msgId} | chat_by=${payload.chat_by ?? "-"} | biz_scene=${payload.biz_scene ?? "-"} | 顶层键=${Object.keys(messageInst).join(",")}`,
         `  用户 uid=${uid || "-"} | 昵称=${user.nickname ?? user.nickName ?? "-"} | 消费等级=${Number(user.pay_grade?.level || 0)} | 粉丝团=${fansClubText}`,
-        `  判定 发言类=${this.isUserChatLike(payload, method) ? "是" : "否"} | 团主播=${clubAnchorId || "-"} | 当前主播=${anchorId || "-"} | 灯牌=${this.getFansClubBadgeInfo($item)} | 在黑名单=${uid && this.$data.blacklist.includes(uid) ? "是" : "否"}`,
+        `  判定 发言类=${this.isUserChatLike(payload, method) ? "是" : "否"} | 团主播=${clubAnchorId || "-"} | 当前主播=${anchorId || "-"} | 灯牌=${this.getFansClubBadgeInfo($item)} | 在黑名单=${uidList.some((item) => this.$data.blacklist.has(item)) ? "是" : "否"}`,
         `  行 data-index=${dataIndex} | 文本=${rowText}`,
         ""
       );
@@ -380,9 +383,23 @@ export const DouYinLiveMessageFilter = {
    *
    * 只用 uid 判定，不用 sec_uid|昵称（前者与uid不同源，后者可修改且不唯一）
    */
+  /**
+   * 获取用户的 uid 列表
+   *
+   * 不同版本的 webcast 消息可能用 id / id_str / uid，过滤时全部匹配，避免字段差异导致黑名单失效。
+   */
+  getUserIdList(user: any) {
+    if (!user) return [];
+    const uidList = [user.id, user.id_str, user.uid]
+      .filter((value) => value != null && String(value) !== "")
+      .map((value) => String(value));
+    return Array.from(new Set(uidList));
+  },
+  /**
+   * 获取用于写入黑名单/调用拉黑接口的主 uid
+   */
   getUserId(user: any) {
-    if (!user) return "";
-    return String(user.id || user.id_str || "");
+    return this.getUserIdList(user)[0] || "";
   },
   /**
    * 是否属于当前主播的粉丝团
@@ -411,7 +428,7 @@ export const DouYinLiveMessageFilter = {
       data.block_room_message ||
       data.only_fans_club ||
       data.min_pay_grade > 0 ||
-      data.blacklist.length > 0 ||
+      data.blacklist.size > 0 ||
       data.rule.length > 0
     );
   },
@@ -462,6 +479,14 @@ export const DouYinLiveMessageFilter = {
       $itemSet.add($item);
     };
     for (const mutation of mutations) {
+      if (mutation.type === "characterData") {
+        // 行内文本原地更新时没有 addedNodes，需要定位到所属行
+        const $owner = mutation.target.parentElement?.closest<HTMLElement>(".webcast-chatroom___item");
+        if ($owner != null) {
+          addItem($owner);
+        }
+        continue;
+      }
       for (const node of mutation.addedNodes) {
         // 文本节点取父元素，行内内容被原地替换时也能定位到所属行
         const $el = node.nodeType === 1 ? (node as Element) : node.parentElement;
@@ -604,9 +629,9 @@ export const DouYinLiveMessageFilter = {
     const user = payload?.user;
     if (this.isUserChatLike(payload, method)) {
       // 屏蔽用户uid
-      if (this.$data.blacklist.length !== 0) {
-        const uid = this.getUserId(user);
-        if (uid && this.$data.blacklist.includes(uid)) {
+      if (this.$data.blacklist.size !== 0) {
+        const uidList = this.getUserIdList(user);
+        if (uidList.some((uid) => this.$data.blacklist.has(uid))) {
           flag = true;
         }
       }

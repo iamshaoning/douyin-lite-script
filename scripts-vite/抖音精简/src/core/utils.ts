@@ -4,55 +4,6 @@
  * 完全不依赖第三方库，仅使用浏览器原生能力实现。
  */
 
-/** 空值判断，多个参数全部为空时才算空 */
-export function isNull(...args: unknown[]): boolean {
-  for (const obj of args) {
-    let flag = false;
-    if (obj === null || obj === undefined) {
-      flag = true;
-    } else {
-      switch (typeof obj) {
-        case "object":
-          if (typeof (obj as Iterable<unknown>)[Symbol.iterator] === "function") {
-            if (obj instanceof Map) {
-              flag = obj.size === 0;
-            } else {
-              const length = (obj as { length?: number }).length;
-              if (typeof length === "number") {
-                flag = length === 0;
-              }
-            }
-          } else if (String(obj) === "[object Object]") {
-            flag = Object.keys(obj).length === 0;
-          }
-          break;
-        case "number":
-          flag = isNaN(obj) || obj === 0;
-          break;
-        case "string": {
-          const trimStr = obj.trim();
-          flag = trimStr === "" || trimStr === "null" || trimStr === "undefined";
-          break;
-        }
-        case "boolean":
-          flag = !obj;
-          break;
-        case "function": {
-          const funcStr = obj.toString().replace(/\s/g, "");
-          flag = Boolean(funcStr.match(/^\(.*?\)=>\{\}$|^function.*?\(.*?\)\{\}$/));
-          break;
-        }
-        default:
-          flag = false;
-      }
-    }
-    if (!flag) {
-      return false;
-    }
-  }
-  return true;
-}
-
 /** 防抖 */
 export function debounce<T extends (...args: any[]) => any>(callback: T, delay = 0) {
   let timeId: ReturnType<typeof setTimeout> | undefined;
@@ -211,6 +162,45 @@ interface DisconnectableObserver {
   disconnect: () => void;
 }
 
+/** 共享的观察器看护回调 */
+const observerWatcherSet = new Set<() => void>();
+/** 共享看护定时器 */
+let observerWatcherTimer: ReturnType<typeof setInterval> | undefined;
+
+/** 确保共享看护定时器已启动 */
+function ensureObserverWatcher() {
+  if (observerWatcherTimer != null) {
+    return;
+  }
+  observerWatcherTimer = setInterval(() => {
+    if (document.hidden) {
+      return;
+    }
+    observerWatcherSet.forEach((callback) => {
+      try {
+        callback();
+      } catch (error) {
+        console.error("[抖音精简] 观察器看护失败", error);
+      }
+    });
+  }, 1000);
+}
+
+/** 注册共享看护回调 */
+function addObserverWatcher(callback: () => void) {
+  observerWatcherSet.add(callback);
+  ensureObserverWatcher();
+}
+
+/** 移除共享看护回调 */
+function removeObserverWatcher(callback: () => void) {
+  observerWatcherSet.delete(callback);
+  if (observerWatcherSet.size === 0 && observerWatcherTimer != null) {
+    clearInterval(observerWatcherTimer);
+    observerWatcherTimer = undefined;
+  }
+}
+
 /**
  * 按 CSS 选择器观察 DOM 变动
  *
@@ -229,9 +219,12 @@ export function mutationObserverBySelector(
   option: MutationObserverOption
 ): DisconnectableObserver | undefined {
   const MutationObserverApi = window.MutationObserver;
-  if (MutationObserverApi == null || document.documentElement == null) {
+  if (MutationObserverApi == null) {
     return undefined;
   }
+  // 文档根节点可能尚未创建（document-start），此时观察 Document，等 <html> 出现后
+  // subtree 观察仍然有效，避免功能因为初始化过早而永久等待
+  const $root = document.documentElement ?? document;
   const selectorList = Array.isArray(selectors) ? selectors : [selectors];
   let targetObserver: MutationObserver | undefined;
   let rootObserver: MutationObserver | undefined;
@@ -280,7 +273,7 @@ export function mutationObserverBySelector(
 
   if (!observeTarget()) {
     // 目标节点尚未渲染，先在根节点上等待其出现
-    rootObserver = mutationObserver(document.documentElement, {
+    rootObserver = mutationObserver($root, {
       config: { childList: true, subtree: true },
       callback: () => {
         if (observeTarget()) {
@@ -290,19 +283,17 @@ export function mutationObserverBySelector(
     });
   }
 
-  // 常驻看护：目标节点被整体替换后重新绑定
-  const watcher = setInterval(() => {
-    if (document.hidden) {
-      return;
-    }
+  // 常驻看护：目标节点被整体替换后重新绑定；多个功能共用同一个 1s 定时器
+  const watcherCallback = () => {
     if (observeTarget()) {
       stopRootObserver();
     }
-  }, 1000);
+  };
+  addObserverWatcher(watcherCallback);
 
   return {
     disconnect() {
-      clearInterval(watcher);
+      removeObserverWatcher(watcherCallback);
       stopRootObserver();
       disconnectTarget();
     },
@@ -321,6 +312,7 @@ export function waitPropertyByInterval(
   maxTime = -1
 ): Promise<void> {
   return new Promise((resolve) => {
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
     const interval = setInterval(() => {
       const inst = getTarget();
       if (inst == null || typeof inst !== "object") {
@@ -328,11 +320,14 @@ export function waitPropertyByInterval(
       }
       if (checkFn(inst)) {
         clearInterval(interval);
+        if (timeoutId != null) {
+          clearTimeout(timeoutId);
+        }
         resolve();
       }
     }, intervalTimer);
     if (maxTime !== -1) {
-      setTimeout(() => {
+      timeoutId = setTimeout(() => {
         clearInterval(interval);
         resolve();
       }, maxTime);
@@ -399,7 +394,6 @@ export class LockFunction {
 
 /** 工具函数集合 */
 export const utils = {
-  isNull,
   debounce,
   copy,
   getReactInstance,

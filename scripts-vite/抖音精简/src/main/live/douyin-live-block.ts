@@ -110,7 +110,7 @@ export const DouYinLiveBlock = {
     Panel.execMenuOnce(
       "dy-live-collapsibleVipSeats",
       () => {
-        if (!DouYinRouter.isLive()) {
+        if (!DouYinRouter.isLiveRoom()) {
           return;
         }
         return this.collapsibleVipSeats();
@@ -156,7 +156,7 @@ export const DouYinLiveBlock = {
     };
     sync();
     const timer = setInterval(() => {
-      if (document.hidden || !DouYinRouter.isLive()) {
+      if (document.hidden || !DouYinRouter.isLiveRoom()) {
         return;
       }
       sync();

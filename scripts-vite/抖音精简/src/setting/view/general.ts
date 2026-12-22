@@ -4,7 +4,6 @@
  * 包含路由改变监听、新标签页打开搜索，以及左侧导航栏/顶部导航栏的布局屏蔽
  */
 import { toast } from "@/core/toast";
-import { DouYinFeatureCheck } from "@/main/douyin-feature-check";
 import { UIOwn } from "@/setting/ui-own";
 import { UISwitch } from "@/setting/ui-switch";
 import type { PanelContentConfig } from "@/setting/types";
@@ -147,32 +146,6 @@ export const PanelGeneralConfig: PanelContentConfig = {
             toast.success("已屏蔽 uid 1234567890", 4000);
             toast.warning("当前直播没有【蓝光】画质，自动选择【高清】", 4000);
             toast.error("未找到视频容器", 4000);
-          });
-          return $li;
-        }),
-      ],
-    },
-    {
-      type: "container",
-      text: "功能自检",
-      views: [
-        UISwitch(
-          "页面加载后自动自检",
-          "dy-common-feature-check",
-          true,
-          void 0,
-          "页面加载完成后检查当前页面已加载的功能是否真正生效，未生效时通知并尝试重新生效"
-        ),
-        UIOwn(($li: HTMLLIElement) => {
-          $li.innerHTML = /* html */ `
-            <div class="dyl-panel-item-text">
-              <p class="dyl-panel-item-text-main">立即检查</p>
-              <p class="dyl-panel-item-text-desc">检查当前页面已加载的功能是否生效，未生效时尝试重新生效</p>
-            </div>
-            <button type="button" class="dyl-panel-button">开始检查</button>
-          `;
-          $li.querySelector("button")?.addEventListener("click", () => {
-            DouYinFeatureCheck.runNow();
           });
           return $li;
         }),

@@ -142,6 +142,13 @@ export const DouYinVideoCommentUserMenu = {
     if (!$link || !($link instanceof HTMLAnchorElement)) {
       return;
     }
+    // 保留 Ctrl/Cmd/Shift 点击在新标签页打开主页的原生行为
+    if (
+      event instanceof MouseEvent &&
+      (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+    ) {
+      return;
+    }
     // 「进主页」自己发出的模拟点击，放行
     if (this.$passClickLink === $link) {
       return;

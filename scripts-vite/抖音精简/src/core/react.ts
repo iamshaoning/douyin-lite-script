@@ -5,7 +5,7 @@
  */
 import { selector, waitNode } from "@/core/dom";
 import { log } from "@/core/log";
-import { getReactInstance, isNull, waitPropertyByInterval } from "@/core/utils";
+import { getReactInstance, waitPropertyByInterval } from "@/core/utils";
 
 /** React 实例上的属性名 */
 type ReactPropName = "reactFiber" | "reactContainer" | "reactProps" | "reactEvents" | "reactEventHandlers";
@@ -83,7 +83,7 @@ const waitReactPropsToSet = async (
       return { status: false, isTimeout: true, inst: undefined, $el: undefined };
     }
     const reactInst = getReactInstance($el);
-    if (isNull(reactInst)) {
+    if (Object.keys(reactInst).length === 0) {
       return { status: false, isTimeout: false, inst: undefined, $el };
     }
     const matchedPropName = propNameList.find((propName) => {

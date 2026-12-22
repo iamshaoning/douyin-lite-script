@@ -64,7 +64,7 @@ export const DouYinLiveBlockUid = {
     // 弹出菜单随开随关，轮询比监听 DOM 变更更省事也更稳
     // 标签页不可见时无法产生交互，跳过轮询避免后台空跑；站内切走直播间后同样无需再扫
     setInterval(() => {
-      if (document.hidden || !DouYinRouter.isLive()) {
+      if (document.hidden || !DouYinRouter.isLiveRoom()) {
         return;
       }
       this.scanMenu();

@@ -30,7 +30,8 @@ export const DouYinUrlHandler = {
     if ((url.hostname !== "www.douyin.com" && url.hostname !== "douyin.com") || url.pathname !== "/") {
       return;
     }
-    // 已带推荐入口参数时不再改写，否则会与本功能互相触发形成循环
+    // 已带推荐入口参数时不再改写，否则会与本功能互相触发形成循环；
+    // 注意 `recommend=1` 单独存在时抖音仍可能跳到精选页，不能用它作为跳过条件
     if (url.searchParams.has("from_nav")) {
       return;
     }

@@ -42,6 +42,12 @@ export const DouYinRouter = {
     return this.isLive(href) && getPathname(href).startsWith("/ucenter/");
   },
   /**
+   * 直播间页面（排除直播用户中心）
+   */
+  isLiveRoom(href?: string) {
+    return this.isLive(href) && !this.isLiveUCenter(href);
+  },
+  /**
    * 关注-直播
    *
    * + /follow/live/

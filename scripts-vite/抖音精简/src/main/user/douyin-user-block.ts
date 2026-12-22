@@ -93,13 +93,22 @@ function captureWebpackRequireList(): WebpackRequire[] {
 export const DouYinUserBlock = {
   /** 缓存下来的各 chunk 的 webpack require */
   $reqList: [] as WebpackRequire[],
+  /** 上次重新捕获 require 的时间，避免连续点击时反复向 chunk 注入假模块 */
+  $lastCaptureAt: 0,
   /** 已定位到的官方拉黑函数 */
   $blockFunction: null as BlockUserFunction | null,
   /** 取所有 chunk 的 webpack require（默认复用缓存） */
   getRequireList(refresh = false) {
-    if (refresh || this.$reqList.length === 0) {
+    if (this.$reqList.length === 0) {
       this.$reqList = captureWebpackRequireList();
+      this.$lastCaptureAt = Date.now();
+      return this.$reqList;
     }
+    if (!refresh || Date.now() - this.$lastCaptureAt < 2000) {
+      return this.$reqList;
+    }
+    this.$reqList = captureWebpackRequireList();
+    this.$lastCaptureAt = Date.now();
     return this.$reqList;
   },
   /**
@@ -108,7 +117,8 @@ export const DouYinUserBlock = {
    * 不依赖易变的模块 id 与导出名：先按接口路径找出模块，
    * 再在它的导出里找函数体同样包含该路径的那一个。
    *
-   * 每次调用都重新捕获 require，兼容拉黑函数所在分包延迟加载的情况。
+   * 定位失败时重新捕获 require，兼容拉黑函数所在分包延迟加载；2 秒内复用上次结果，
+   * 避免连续点击反复向 chunk 注入假模块。
    *
    * @returns 是否已定位到
    */

@@ -5,6 +5,7 @@
  */
 import { cookieManager } from "@/core/cookie";
 import { addStyle, DOMUtils } from "@/core/dom";
+import { unsafeWindow } from "@/core/gm";
 import { log } from "@/core/log";
 import { toast } from "@/core/toast";
 import { DouYinRouter } from "@/router/douyin-router";
@@ -14,7 +15,6 @@ import { DouYinBlock } from "@/main/block-frame/douyin-block";
 import { DouYinChannel } from "@/main/channel/douyin-channel";
 import blockCSS from "@/main/css/block.css?raw";
 import { DouYinGestureBackClearHash } from "@/main/douyin-gesture-back-config";
-import { DouYinFeatureCheck } from "@/main/douyin-feature-check";
 import { DouYinRouterChangeData } from "@/main/douyin-router-change-data";
 import { DouYinLive } from "@/main/live/douyin-live";
 import { DouYinNote } from "@/main/note/douyin-note";
@@ -79,8 +79,6 @@ export const DouYin = {
         log.warn("子router: " + window.location.href);
       }
     }
-    // 页面功能已分发完成，检查它们是否真正生效
-    DouYinFeatureCheck.init();
   },
   /**
    * 移除ads
@@ -112,11 +110,27 @@ export const DouYin = {
    * 监听Router重载
    */
   listenRouterChange() {
+    /** 规范化地址：忽略参数顺序、hash 与仅用于重定向的 from_nav，避免无意义的重新初始化 */
+    const getUrlKey = () => {
+      const url = new URL(window.location.href);
+      const search = [...url.searchParams.entries()]
+        .filter(([key]) => key !== "from_nav")
+        .sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]))
+        .map(([key, value]) => `${key}=${value}`)
+        .join("&");
+      return url.pathname + (search ? `?${search}` : "");
+    };
     let url = window.location.href;
+    let urlKey = getUrlKey();
     const callback = () => {
+      const currentKey = getUrlKey();
+      if (currentKey === urlKey) {
+        return;
+      }
       const beforeUrl = url;
       const currentUrl = window.location.href;
       url = currentUrl;
+      urlKey = currentKey;
       DouYinRouterChangeData.beforeURL = beforeUrl;
       DouYinRouterChangeData.currentURL = currentUrl;
       log.success(`Router Change Before: ` + beforeUrl);
@@ -127,8 +141,64 @@ export const DouYin = {
       });
       this.init();
     };
-    const listener = DOMUtils.on(window, "wb_url_change", callback);
-    return [listener.off];
+    // 抖音自身的路由事件，命中时立即响应
+    const wbListener = DOMUtils.on(window, "wb_url_change", callback);
+    // 浏览器前进/后退兜底
+    const popListener = DOMUtils.on(window, "popstate", callback);
+    const hashListener = DOMUtils.on(window, "hashchange", callback);
+    // 抖音内部路由事件一旦改名/不再触发，上面的监听都会失效；再补 history 钩子与轮询兜底
+    const win = unsafeWindow as any;
+    const originPushState = win.history?.pushState;
+    const originReplaceState = win.history?.replaceState;
+    let pushWrapper: ((...args: any[]) => any) | null = null;
+    let replaceWrapper: ((...args: any[]) => any) | null = null;
+    try {
+      if (typeof originPushState !== "function" || typeof originReplaceState !== "function") {
+        throw new Error("history.pushState/replaceState 不可用");
+      }
+      pushWrapper = function (this: History, ...args: any[]) {
+        const result = Reflect.apply(originPushState, this, args);
+        setTimeout(callback, 0);
+        return result;
+      };
+      replaceWrapper = function (this: History, ...args: any[]) {
+        const result = Reflect.apply(originReplaceState, this, args);
+        setTimeout(callback, 0);
+        return result;
+      };
+      win.history.pushState = pushWrapper;
+      win.history.replaceState = replaceWrapper;
+    } catch (error) {
+      if (pushWrapper != null) {
+        win.history.pushState = originPushState;
+      }
+      if (replaceWrapper != null) {
+        win.history.replaceState = originReplaceState;
+      }
+      pushWrapper = null;
+      replaceWrapper = null;
+      log.warn("监听 history 变化失败，使用轮询兜底", error);
+    }
+    const timer = setInterval(() => {
+      if (document.hidden) {
+        return;
+      }
+      callback();
+    }, 1000);
+    return [
+      wbListener.off,
+      popListener.off,
+      hashListener.off,
+      () => clearInterval(timer),
+      () => {
+        if (pushWrapper != null && win.history.pushState === pushWrapper) {
+          win.history.pushState = originPushState;
+        }
+        if (replaceWrapper != null && win.history.replaceState === replaceWrapper) {
+          win.history.replaceState = originReplaceState;
+        }
+      },
+    ];
   },
   /**
    * 新标签页打开搜索结果
@@ -183,7 +253,10 @@ export const DouYin = {
           }
           url = DouYinUrlHandler.getSearchUrl(searchText);
         }
-        window.open(url, "_blank");
+        if (!url) {
+          return;
+        }
+        window.open(url, "_blank", "noopener");
         return false;
       },
       {
@@ -206,10 +279,11 @@ export const DouYin = {
           // 忽略点击填入输入框的图标
           return;
         }
-        const $closeSVG = $click.closest<HTMLElement>("svg");
-        if ($closeSVG && $selector.contains($closeSVG)) {
+        const $closeIcon = $click.closest<HTMLElement>(
+          'svg, [class*="close"], [aria-label*="关闭"], [data-e2e*="close"]'
+        );
+        if ($closeIcon && $selector.contains($closeIcon)) {
           // 忽略点击关闭图标
-          // 但是好像依旧不生效
           return;
         }
         DOMUtils.preventEvent(evt);
@@ -220,7 +294,7 @@ export const DouYin = {
           return;
         }
         const url = DouYinUrlHandler.getSearchUrl(searchText);
-        window.open(url, "_blank");
+        window.open(url, "_blank", "noopener");
         return false;
       },
       { capture: true, isComposedPath: true, overrideTarget: false }

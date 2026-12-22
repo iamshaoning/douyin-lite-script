@@ -15,73 +15,25 @@ const isLivePage = () => DouYinRouter.isLive();
 
 export const BlockTopNavigator = {
   init() {
-    Panel.execMenuOnce(
-      "shieldClientTip",
-      () => {
-        return this.shieldClientTip();
+    const featureList: { key: string; callback: () => any; listenUrlChange?: boolean }[] = [
+      { key: "shieldClientTip", callback: () => this.shieldClientTip(), listenUrlChange: true },
+      {
+        key: "shieldFillingBricksAndStones",
+        callback: () => this.shieldFillingBricksAndStones(),
+        listenUrlChange: true,
       },
-      void 0,
-      true
-    );
-    Panel.execMenuOnce(
-      "shieldFillingBricksAndStones",
-      () => {
-        return this.shieldFillingBricksAndStones();
-      },
-      void 0,
-      true
-    );
-    Panel.execMenuOnce(
-      "shieldClient",
-      () => {
-        return this.shieldClient();
-      },
-      void 0,
-      true
-    );
-    Panel.execMenuOnce(
-      "shieldNotifitation",
-      () => {
-        return this.shieldNotifitation();
-      },
-      void 0,
-      true
-    );
-    Panel.execMenuOnce(
-      "shieldPrivateMessage",
-      () => {
-        return this.shieldPrivateMessage();
-      },
-      void 0,
-      true
-    );
-    Panel.execMenuOnce(
-      "shieldSubmission",
-      () => {
-        return this.shieldSubmission();
-      },
-      void 0,
-      true
-    );
-    Panel.execMenuOnce(
-      "shieldWallpaper",
-      () => {
-        return this.shieldWallpaper();
-      },
-      void 0,
-      true
-    );
-    Panel.execMenuOnce("shield-topNav-rightMenu", () => {
-      return this.shieldRightMenu();
-    });
-    Panel.execMenuOnce("shield-topNav-rightMenu-more", () => {
-      return this.shieldRightMenuMore();
-    });
-    Panel.execMenuOnce("shield-topNav-rightMenu-loginAvatar", () => {
-      return this.shieldRightMenuLoginAvatar();
-    });
-    Panel.execMenuOnce("shield-topNav-ai-search", () => {
-      return this.shieldAISearch();
+      { key: "shieldClient", callback: () => this.shieldClient(), listenUrlChange: true },
+      { key: "shieldNotifitation", callback: () => this.shieldNotifitation(), listenUrlChange: true },
+      { key: "shieldPrivateMessage", callback: () => this.shieldPrivateMessage(), listenUrlChange: true },
+      { key: "shieldSubmission", callback: () => this.shieldSubmission(), listenUrlChange: true },
+      { key: "shieldWallpaper", callback: () => this.shieldWallpaper(), listenUrlChange: true },
+      { key: "shield-topNav-rightMenu", callback: () => this.shieldRightMenu() },
+      { key: "shield-topNav-rightMenu-more", callback: () => this.shieldRightMenuMore() },
+      { key: "shield-topNav-rightMenu-loginAvatar", callback: () => this.shieldRightMenuLoginAvatar() },
+      { key: "shield-topNav-ai-search", callback: () => this.shieldAISearch() },
+    ];
+    featureList.forEach((item) => {
+      Panel.execMenuOnce(item.key, item.callback, void 0, item.listenUrlChange);
     });
   },
   /**

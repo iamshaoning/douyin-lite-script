@@ -75,7 +75,7 @@ export const DouYinLive = {
       Panel.execMenuOnce(
         "live-danmu-shield-rule-enable",
         async () => {
-          if (!DouYinRouter.isLive()) {
+          if (!DouYinRouter.isLiveRoom()) {
             return;
           }
           return DouYinHook.hookLiveMessageDecoder();
@@ -88,7 +88,7 @@ export const DouYinLive = {
       Panel.execMenuOnce(
         "live-waitToRemovePauseDialog",
         () => {
-          if (!DouYinRouter.isLive()) {
+          if (!DouYinRouter.isLiveRoom()) {
             return;
           }
           return this.waitToRemovePauseDialog();
@@ -101,7 +101,7 @@ export const DouYinLive = {
       Panel.execMenuOnce(
         "live-chooseQuality",
         (option) => {
-          if (option.value === "auto" || !DouYinRouter.isLive()) {
+          if (option.value === "auto" || !DouYinRouter.isLiveRoom()) {
             return;
           }
           return this.chooseQuality(option.value);
@@ -113,7 +113,7 @@ export const DouYinLive = {
       Panel.execMenuOnce(
         "live-autoEnterElementFullScreen",
         () => {
-          if (!DouYinRouter.isLive()) {
+          if (!DouYinRouter.isLiveRoom()) {
             return;
           }
           return this.autoEnterElementFullScreen();
@@ -124,7 +124,7 @@ export const DouYinLive = {
       Panel.execMenuOnce(
         "dy-live-showLiveRoomAudienceCount",
         () => {
-          if (!DouYinRouter.isLive()) {
+          if (!DouYinRouter.isLiveRoom()) {
             return;
           }
           return this.showRoomUserCount();
@@ -496,22 +496,44 @@ export const DouYinLive = {
     const getAudienceEl = () => document.querySelector<HTMLElement>('#chatroom [data-e2e="live-room-audience"]');
     /** 连续未命中的轮询次数，约 10s 都没找到时才提示一次失败（等页面渲染完成） */
     let missCount = 0;
+    /** 缓存的直播 store 与人数节点，避免每轮都从根 fiber 重新 BFS */
+    let cachedStore: any = null;
+    let cachedAudience: HTMLElement | null = null;
+    let lastFindAt = 0;
     // 人数节点与 store 都会随切换直播间被替换，因此常驻轮询；标签页不可见时无需更新
     const timer = setInterval(() => {
       if (document.hidden) {
         return;
       }
       const $audience = getAudienceEl();
-      const store = $audience == null ? null : findLiveStore();
-      if ($audience == null || store == null) {
+      if ($audience == null) {
+        cachedStore = null;
+        cachedAudience = null;
         missCount++;
-        if (missCount === 20) {
-          log.error("未找到直播间观众人数节点或 store，显示在线观众人数失败");
+        if (missCount === 10) {
+          log.error("未找到直播间观众人数节点，显示在线观众人数失败");
         }
         return;
       }
       missCount = 0;
-      const displayValue = store.roomStore?.roomInfo?.room?.room_view_stats?.display_value;
+      // 已经是精确数字（未缩写）时不需要读取 store
+      if (/^\d+$/.test(DOMUtils.text($audience).trim())) {
+        return;
+      }
+      // 节点被替换或缓存过期时才重新查找 store；正常情况只做一次 BFS
+      if (cachedStore == null || cachedAudience !== $audience || Date.now() - lastFindAt > 30000) {
+        cachedStore = findLiveStore();
+        cachedAudience = $audience;
+        lastFindAt = Date.now();
+      }
+      if (cachedStore == null) {
+        missCount++;
+        if (missCount === 10) {
+          log.error("未找到直播间 store，显示在线观众人数失败");
+        }
+        return;
+      }
+      const displayValue = cachedStore.roomStore?.roomInfo?.room?.room_view_stats?.display_value;
       if (typeof displayValue !== "number") {
         return;
       }
@@ -521,7 +543,7 @@ export const DouYinLive = {
       if (text !== newText) {
         DOMUtils.text($audience, newText);
       }
-    }, 500);
+    }, 1000);
     return [
       () => {
         clearInterval(timer);

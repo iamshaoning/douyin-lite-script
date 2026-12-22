@@ -14,10 +14,6 @@ import blockCSS from "@/main/css/block.css?raw";
 export const DouYinUser = {
   /** 是否已注入用户页屏蔽样式，避免每次路由变化重复 addStyle 抬高引用计数 */
   $inited: false,
-  /** 「显示UID」是否已成功写入页面 */
-  $uidApplied: false,
-  /** 「显示UID」是否已确认失败（资料卡存在但取不到 uid） */
-  $uidFailed: false,
   init() {
     if (!this.$inited) {
       this.$inited = true;
@@ -40,9 +36,6 @@ export const DouYinUser = {
    */
   addShowUserUID() {
     const nodeClassName = "gm-user-uid";
-    // 每次执行都先重置：否则上一个用户页的成功标记会残留，功能自检会误判为已生效
-    DouYinUser.$uidApplied = false;
-    DouYinUser.$uidFailed = false;
     ReactUtils.waitReactPropsToSet(`[data-e2e="user-detail"] [data-e2e="user-info"]`, "reactFiber", {
       msg: "显示UID",
       check(reactInstance) {
@@ -50,8 +43,6 @@ export const DouYinUser = {
       },
       set(reactInstance, $target) {
         const uid: string = reactInstance?.return?.memoizedProps?.userInfo?.uid;
-        DouYinUser.$uidApplied = true;
-        DouYinUser.$uidFailed = false;
         $target.querySelectorAll<HTMLElement>(`.${nodeClassName}`).forEach(($node) => {
           remove($node);
         });
@@ -79,7 +70,6 @@ export const DouYinUser = {
         if (isTimeout) {
           return;
         }
-        DouYinUser.$uidFailed = true;
         log.error("显示UID：未能从用户资料卡取到 uid");
       },
     });

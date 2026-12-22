@@ -393,7 +393,9 @@ export function addBlockCSS(...args: (string | string[])[]): HTMLStyleElement | 
   if (validList.length === 0) {
     return undefined;
   }
-  return addStyle(`${validList.join(",\n")}{display: none !important;}`);
+  // 每个选择器单独一条规则：CSS 选择器列表中只要一条非法，整条规则都会被丢弃，
+  // 分组写入会把一个失效选择器放大成整组屏蔽失效
+  return addStyle(validList.map((selector) => `${selector}{display: none !important;}`).join("\n"));
 }
 
 /* -------------------------------------------------- 等待 -------------------------------------------------- */
@@ -442,7 +444,7 @@ export function waitNode<T extends Element = HTMLElement>(target: WaitNodeTarget
       }
       resolve($el as T | null);
     };
-    observer = mutationObserver(document.documentElement, {
+    observer = mutationObserver(document.documentElement ?? document, {
       config: { childList: true, subtree: true },
       callback: () => {
         const $el = queryWaitNodeTarget(target);

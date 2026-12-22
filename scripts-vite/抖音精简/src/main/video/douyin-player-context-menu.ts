@@ -266,7 +266,9 @@ export const DouYinPlayerContextMenu = {
     $item.setAttribute(this.itemAttribute, this.getTargetKey(target));
     $item.addEventListener(
       "click",
-      () => {
+      (event) => {
+        event.preventDefault();
+        event.stopPropagation();
         // 先收起抖音的原生菜单，再走屏蔽流程，避免菜单浮在确认框旁边
         this.closeNativeMenu();
         void this.blockTarget(target);

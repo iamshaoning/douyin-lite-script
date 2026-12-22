@@ -17,7 +17,7 @@ export const DouYinLiveMessage = {
    */
   filterMessage() {
     const runFilter = (mutations?: MutationRecord[]) => {
-      if (!DouYinRouter.isLive()) return;
+      if (!DouYinRouter.isLiveRoom()) return;
       DouYinLiveMessageFilter.change(mutations);
     };
     DouYinLiveMessageFilter.init();
@@ -31,6 +31,8 @@ export const DouYinLiveMessage = {
       config: {
         childList: true,
         subtree: true,
+        // 虚拟列表复用行时可能只改文本节点，不产生 addedNodes
+        characterData: true,
       },
       callback: (mutations) => {
         runFilter(mutations);

@@ -9,20 +9,15 @@ import { Panel } from "@/setting/panel";
 
 export const BlockPlayerRightToolbar = {
   init() {
-    Panel.execMenuOnce("dy-video-shieldPlaySwitchButton", () => {
-      return this.shieldPlaySwitchButton();
-    });
-    Panel.execMenuOnce("dy-video-blockAIDouYin", () => {
-      return this.blockAIDouYin();
-    });
-    Panel.execMenuOnce("dy-video-shieldListenDouYinButton", () => {
-      return this.blockListenDouYinButton();
-    });
-    Panel.execMenuOnce("dy-video-shieldRelatedRecommendationsButton", () => {
-      return this.blockRelatedRecommendationsButton();
-    });
-    Panel.execMenuOnce("dy-video-shieldMoreButton", () => {
-      return this.blockMoreButton();
+    const featureList: { key: string; callback: () => any }[] = [
+      { key: "dy-video-shieldPlaySwitchButton", callback: () => this.shieldPlaySwitchButton() },
+      { key: "dy-video-blockAIDouYin", callback: () => this.blockAIDouYin() },
+      { key: "dy-video-shieldListenDouYinButton", callback: () => this.blockListenDouYinButton() },
+      { key: "dy-video-shieldRelatedRecommendationsButton", callback: () => this.blockRelatedRecommendationsButton() },
+      { key: "dy-video-shieldMoreButton", callback: () => this.blockMoreButton() },
+    ];
+    featureList.forEach((item) => {
+      Panel.execMenuOnce(item.key, item.callback);
     });
   },
   /**

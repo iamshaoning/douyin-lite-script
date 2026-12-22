@@ -1,7 +1,7 @@
 /**
  * 设置面板-视频
  *
- * 包含清晰度选择、暂停弹窗监听、文案复制、评论时间跳转、点赞等数量显示，
+ * 包含清晰度选择、暂停弹窗监听、评论时间跳转、点赞等数量显示，
  * 以及播放器右侧工具栏的布局屏蔽
  */
 import { UISelect } from "@/setting/ui-select";
@@ -31,7 +31,14 @@ export const PanelVideoConfig: PanelContentConfig = {
             { text: "无", value: -999 },
           ],
           void 0,
-          "优先使用所选清晰度。当前视频不支持时选择可用的较低档位，均不可用时使用智能。"
+          "优先使用所选清晰度。当前视频不支持时选择可用的较低档位，均不可用时使用智能。播放中默认不切换，避免视频中断。"
+        ),
+        UISwitch(
+          "播放中允许切换清晰度（会短暂中断）",
+          "dy-video-chooseVideoDefinition-playing-switch",
+          false,
+          void 0,
+          "关闭时只在视频未开始播放、暂停或切换下一个视频时应用清晰度"
         ),
         UISwitch(
           "监听并关闭【长时间无操作，已暂停播放】弹窗",
@@ -40,7 +47,6 @@ export const PanelVideoConfig: PanelContentConfig = {
           void 0,
           "自动监听并检测弹窗"
         ),
-        UISwitch("解除视频文案复制限制", "dy-video-allowSelectTitleText"),
         UISwitch("评论区时间可跳转", "dy-video-commentTimeJump"),
         UISwitch("显示点赞、评论、收藏、分享的具体数量", "dy-video-showLikeCommentCollectShareCount"),
       ],

@@ -44,28 +44,14 @@ interface ExecMenuCallBackOption<T = any> {
   value: T;
 }
 
-/** 单个已注册菜单的执行状态快照（用于功能自检） */
-export interface PanelMenuExecState {
-  /** 判断的键名列表 */
-  keyList: string[];
-  /** 当前是否处于执行状态（与回调是否会执行的判断一致） */
-  enable: boolean;
-  /** 已托管的资源数量（样式元素 + 卸载函数） */
-  resourceCount: number;
-  /** 重新执行回调（会先清理上一次的托管内容） */
-  reload(): void;
-}
-
 /** `exec` 的返回值 */
 interface OnceExecMenuStoreData {
   /** 判断当前菜单是否处于开启状态 */
   checkMenuExec(): boolean;
   /** 判断的键名列表 */
   keyList: string[];
-  /** 已托管的资源数量（样式元素 + 卸载函数） */
-  getResourceCount(): number;
   /** 重新执行回调（会先清理上一次的托管内容） */
-  reload(): void;
+  reload(): Promise<void>;
   /** 清理托管内容并移除监听 */
   clear(): void;
   /** 移除已托管的元素 */
@@ -212,19 +198,35 @@ class PanelClass {
       checkExec:
         typeof checkExec === "function" ? checkExec : (keyList) => keyList.every((key) => Boolean(this.getValue(key))),
     });
-    /** 值改变时触发的回调 */
-    const valueChangeCallback = async (valueOption?: { key: string; newValue: any; oldValue: any }) => {
-      const execFlag = handler.checkMenuExec();
-      let callbackResult: PanelMenuExecMenuResult;
-      if (execFlag) {
-        const valueList = keyList.map((key) => this.getValue<T>(key));
-        callbackResult = await callback({
-          key: keyList,
-          triggerKey: valueOption?.key,
-          value: (isArrayKey ? valueList : valueList[0]) as T,
-        });
-      }
-      handler.handlerResult(execFlag, callbackResult);
+    /** 值改变时触发的回调，按队列串行执行，避免旧回调晚完成时覆盖新资源 */
+    let execQueue: Promise<void> = Promise.resolve();
+    const valueChangeCallback = (valueOption?: { key: string; newValue: any; oldValue: any }) => {
+      const run = async () => {
+        let execFlag = false;
+        let callbackResult: PanelMenuExecMenuResult;
+        try {
+          execFlag = handler.checkMenuExec();
+          if (execFlag) {
+            const valueList = keyList.map((key) => this.getValue<T>(key));
+            callbackResult = await callback({
+              key: keyList,
+              triggerKey: valueOption?.key,
+              value: (isArrayKey ? valueList : valueList[0]) as T,
+            });
+          }
+        } catch (error) {
+          log.error(`执行菜单回调失败: ${keyList.join(",")}`, error);
+          execFlag = false;
+          callbackResult = undefined;
+        }
+        try {
+          handler.handlerResult(execFlag, callbackResult);
+        } catch (error) {
+          log.error(`托管菜单执行结果失败: ${keyList.join(",")}`, error);
+        }
+      };
+      execQueue = execQueue.then(run, run);
+      return execQueue;
     };
     if (once) {
       keyList.forEach((key) => {
@@ -240,11 +242,10 @@ class PanelClass {
     const result: OnceExecMenuStoreData = {
       keyList,
       checkMenuExec: () => handler.checkMenuExec(),
-      getResourceCount: () => handler.getStoredResourceCount(),
       reload: () => {
         handler.clearStoreNodeList();
         handler.execDestroyFnAndClear();
-        valueChangeCallback();
+        return valueChangeCallback();
       },
       clear: () => {
         handler.clearStoreNodeList();
@@ -309,9 +310,7 @@ class PanelClass {
   ) {
     const result = await this.execMenu<T>(key, callback, isReverse, true);
     if (listenUrlChange && result) {
-      const urlChangeCallback = () => {
-        result.reload();
-      };
+      const urlChangeCallback = () => result.reload();
       this.removeUrlChangeWithExecMenuOnceListener(key);
       this.addUrlChangeWithExecMenuOnceListener(key, urlChangeCallback);
     }
@@ -351,21 +350,6 @@ class PanelClass {
     for (const callback of [...this.$data.urlChangeReloadMenuExecOnce.values()]) {
       await callback();
     }
-  }
-
-  /**
-   * 获取已注册菜单的执行状态快照
-   *
-   * 用于功能自检：`enable` 为真而 `resourceCount` 为 `0`，说明回调没有执行或没有返回可托管的内容，
-   * 即该功能实际上没有生效。
-   */
-  getMenuExecStateList(): PanelMenuExecState[] {
-    return Array.from(this.$data.onceExecMenuData.values()).map((result) => ({
-      keyList: [...result.keyList],
-      enable: result.checkMenuExec(),
-      resourceCount: result.getResourceCount(),
-      reload: () => result.reload(),
-    }));
   }
 
   /* ------------------------------ 设置界面 ------------------------------ */

@@ -6,6 +6,7 @@
  */
 import { addStyle, DOMUtils } from "@/core/dom";
 import { toast } from "@/core/toast";
+import { Panel } from "@/setting/panel";
 import { BLOCK_ICON } from "@/main/live/douyin-live-block-icon";
 import { DouYinLiveMessageFilter } from "@/main/live/douyin-live-message-filter";
 
@@ -122,6 +123,11 @@ export const DouYinLiveBlockWord = {
     const selection = window.getSelection();
     const text = selection ? String(selection).trim() : "";
     if (!text || !selection || selection.rangeCount === 0) {
+      this.hideButton();
+      return;
+    }
+    // 过滤器总开关关闭时不显示入口，避免用户添加了规则却没有任何效果
+    if (!Panel.getValue("live-danmu-shield-rule-enable")) {
       this.hideButton();
       return;
     }

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         抖音精简
 // @namespace    local.douyin-lite
-// @version      2026.12.12.01
+// @version      2026.12.22.01
 // @description  抖音页面精简与直播聊天室消息过滤：按消费等级/粉丝团/黑名单/自定义规则过滤发言，屏蔽送礼、福袋、信息播报；自定义直播清晰度、自动网页全屏；导航栏布局屏蔽；显示具体互动数量与UID
 // @license      GPL-3.0-only
 // @icon         data:image/png;base64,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
@@ -45,44 +45,6 @@
       });
     },
   };
-  function isNull(...args) {
-    for (const obj of args) {
-      let flag = false;
-      if (obj === null || obj === void 0) flag = true;
-      else
-        switch (typeof obj) {
-          case "object":
-            if (typeof obj[Symbol.iterator] === "function") {
-              if (obj instanceof Map) flag = obj.size === 0;
-              else {
-                const length = obj.length;
-                if (typeof length === "number") flag = length === 0;
-              }
-            } else if (String(obj) === "[object Object]") flag = Object.keys(obj).length === 0;
-            break;
-          case "number":
-            flag = isNaN(obj) || obj === 0;
-            break;
-          case "string": {
-            const trimStr = obj.trim();
-            flag = trimStr === "" || trimStr === "null" || trimStr === "undefined";
-            break;
-          }
-          case "boolean":
-            flag = !obj;
-            break;
-          case "function": {
-            const funcStr = obj.toString().replace(/\s/g, "");
-            flag = Boolean(funcStr.match(/^\(.*?\)=>\{\}$|^function.*?\(.*?\)\{\}$/));
-            break;
-          }
-          default:
-            flag = false;
-        }
-      if (!flag) return false;
-    }
-    return true;
-  }
   function debounce(callback, delay = 0) {
     let timeId;
     return function (...args) {
@@ -155,8 +117,35 @@
     if (config.immediate) handler([], observer);
     return observer;
   }
+  var observerWatcherSet = new Set();
+  var observerWatcherTimer;
+  function ensureObserverWatcher() {
+    if (observerWatcherTimer != null) return;
+    observerWatcherTimer = setInterval(() => {
+      if (document.hidden) return;
+      observerWatcherSet.forEach((callback) => {
+        try {
+          callback();
+        } catch (error) {
+          console.error("[抖音精简] 观察器看护失败", error);
+        }
+      });
+    }, 1e3);
+  }
+  function addObserverWatcher(callback) {
+    observerWatcherSet.add(callback);
+    ensureObserverWatcher();
+  }
+  function removeObserverWatcher(callback) {
+    observerWatcherSet.delete(callback);
+    if (observerWatcherSet.size === 0 && observerWatcherTimer != null) {
+      clearInterval(observerWatcherTimer);
+      observerWatcherTimer = void 0;
+    }
+  }
   function mutationObserverBySelector(selectors, option) {
-    if (window.MutationObserver == null || document.documentElement == null) return;
+    if (window.MutationObserver == null) return;
+    const $root = document.documentElement ?? document;
     const selectorList = Array.isArray(selectors) ? selectors : [selectors];
     let targetObserver;
     let rootObserver;
@@ -191,7 +180,7 @@
       rootObserver = void 0;
     };
     if (!observeTarget())
-      rootObserver = mutationObserver(document.documentElement, {
+      rootObserver = mutationObserver($root, {
         config: {
           childList: true,
           subtree: true,
@@ -200,13 +189,13 @@
           if (observeTarget()) stopRootObserver();
         },
       });
-    const watcher = setInterval(() => {
-      if (document.hidden) return;
+    const watcherCallback = () => {
       if (observeTarget()) stopRootObserver();
-    }, 1e3);
+    };
+    addObserverWatcher(watcherCallback);
     return {
       disconnect() {
-        clearInterval(watcher);
+        removeObserverWatcher(watcherCallback);
         stopRootObserver();
         disconnectTarget();
       },
@@ -214,16 +203,18 @@
   }
   function waitPropertyByInterval(getTarget, checkFn, intervalTimer = 250, maxTime = -1) {
     return new Promise((resolve) => {
+      let timeoutId;
       const interval = setInterval(() => {
         const inst = getTarget();
         if (inst == null || typeof inst !== "object") return;
         if (checkFn(inst)) {
           clearInterval(interval);
+          if (timeoutId != null) clearTimeout(timeoutId);
           resolve();
         }
       }, intervalTimer);
       if (maxTime !== -1)
-        setTimeout(() => {
+        timeoutId = setTimeout(() => {
           clearInterval(interval);
           resolve();
         }, maxTime);
@@ -268,7 +259,6 @@
     }
   };
   var utils = {
-    isNull,
     debounce,
     copy,
     getReactInstance,
@@ -474,7 +464,7 @@
     });
     const validList = selectorList.map((item) => item.trim()).filter((item) => item !== "");
     if (validList.length === 0) return;
-    return addStyle(`${validList.join(",\n")}{display: none !important;}`);
+    return addStyle(validList.map((selector) => `${selector}{display: none !important;}`).join("\n"));
   }
   function queryWaitNodeTarget(target) {
     try {
@@ -502,7 +492,7 @@
         if (timeId != null) clearTimeout(timeId);
         resolve($el);
       };
-      observer = mutationObserver(document.documentElement, {
+      observer = mutationObserver(document.documentElement ?? document, {
         config: {
           childList: true,
           subtree: true,
@@ -828,6 +818,9 @@
     },
     isLiveUCenter(href) {
       return this.isLive(href) && getPathname(href).startsWith("/ucenter/");
+    },
+    isLiveRoom(href) {
+      return this.isLive(href) && !this.isLiveUCenter(href);
     },
     isFollowLive(href) {
       return this.isIndex(href) && getPathname(href).startsWith("/follow/live/");
@@ -1367,9 +1360,6 @@
     getEnableStatus(key) {
       return Boolean(this.#option.getValue(key));
     }
-    getStoredResourceCount() {
-      return this.#storeNodeList.length + this.#destroyFnList.length;
-    }
     checkMenuExec() {
       if (typeof this.#option.checkExec === "function") return this.#option.checkExec(this.#option.keyList);
       return this.#option.keyList.every((key) => this.getEnableStatus(key));
@@ -1382,7 +1372,11 @@
     };
     execDestroyFnAndClear = () => {
       for (let index = this.#destroyFnList.length - 1; index >= 0; index--) {
-        this.#destroyFnList[index]();
+        try {
+          this.#destroyFnList[index]();
+        } catch (error) {
+          log.error("执行菜单卸载函数失败", error);
+        }
         this.#destroyFnList.splice(index, 1);
       }
     };
@@ -1445,18 +1439,34 @@
             ? checkExec
             : (keyList) => keyList.every((key) => Boolean(this.getValue(key))),
       });
-      const valueChangeCallback = async (valueOption) => {
-        const execFlag = handler.checkMenuExec();
-        let callbackResult;
-        if (execFlag) {
-          const valueList = keyList.map((key) => this.getValue(key));
-          callbackResult = await callback({
-            key: keyList,
-            triggerKey: valueOption?.key,
-            value: isArrayKey ? valueList : valueList[0],
-          });
-        }
-        handler.handlerResult(execFlag, callbackResult);
+      let execQueue = Promise.resolve();
+      const valueChangeCallback = (valueOption) => {
+        const run = async () => {
+          let execFlag = false;
+          let callbackResult;
+          try {
+            execFlag = handler.checkMenuExec();
+            if (execFlag) {
+              const valueList = keyList.map((key) => this.getValue(key));
+              callbackResult = await callback({
+                key: keyList,
+                triggerKey: valueOption?.key,
+                value: isArrayKey ? valueList : valueList[0],
+              });
+            }
+          } catch (error) {
+            log.error(`执行菜单回调失败: ${keyList.join(",")}`, error);
+            execFlag = false;
+            callbackResult = void 0;
+          }
+          try {
+            handler.handlerResult(execFlag, callbackResult);
+          } catch (error) {
+            log.error(`托管菜单执行结果失败: ${keyList.join(",")}`, error);
+          }
+        };
+        execQueue = execQueue.then(run, run);
+        return execQueue;
       };
       if (once)
         keyList.forEach((key) => {
@@ -1474,11 +1484,10 @@
       const result = {
         keyList,
         checkMenuExec: () => handler.checkMenuExec(),
-        getResourceCount: () => handler.getStoredResourceCount(),
         reload: () => {
           handler.clearStoreNodeList();
           handler.execDestroyFnAndClear();
-          valueChangeCallback();
+          return valueChangeCallback();
         },
         clear: () => {
           handler.clearStoreNodeList();
@@ -1518,9 +1527,7 @@
     async execMenuOnce(key, callback, isReverse = false, listenUrlChange = false) {
       const result = await this.execMenu(key, callback, isReverse, true);
       if (listenUrlChange && result) {
-        const urlChangeCallback = () => {
-          result.reload();
-        };
+        const urlChangeCallback = () => result.reload();
         this.removeUrlChangeWithExecMenuOnceListener(key);
         this.addUrlChangeWithExecMenuOnceListener(key, urlChangeCallback);
       }
@@ -1546,14 +1553,6 @@
     }
     async emitUrlChangeWithExecMenuOnceEvent(config) {
       for (const callback of [...this.$data.urlChangeReloadMenuExecOnce.values()]) await callback();
-    }
-    getMenuExecStateList() {
-      return Array.from(this.$data.onceExecMenuData.values()).map((result) => ({
-        keyList: [...result.keyList],
-        enable: result.checkMenuExec(),
-        resourceCount: result.getResourceCount(),
-        reload: () => result.reload(),
-      }));
     }
     #registerMenuCommand() {
       const menuCommandCallback = () => {
@@ -1854,50 +1853,69 @@
           return Panel.getValue(mainKey);
         }
       );
-      Panel.execMenuOnce("shieldLeftNavigator-tab-home", () => {
-        return this.block_tab_home();
-      });
-      Panel.execMenuOnce("shieldLeftNavigator-tab-recommend", () => {
-        return this.block_tab_recommend();
-      });
-      Panel.execMenuOnce("shieldLeftNavigator-tab-follow", () => {
-        return this.block_tab_follow();
-      });
-      Panel.execMenuOnce("shieldLeftNavigator-tab-friend", () => {
-        return this.block_tab_friend();
-      });
-      Panel.execMenuOnce("shieldLeftNavigator-tab-user_self", () => {
-        return this.block_tab_user_self();
-      });
-      Panel.execMenuOnce("shieldLeftNavigator-tab-live", () => {
-        return this.block_tab_live();
-      });
-      Panel.execMenuOnce("shieldLeftNavigator-tab-vs", () => {
-        return this.block_tab_vs();
-      });
-      Panel.execMenuOnce("shieldLeftNavigator-tab-series", () => {
-        return this.block_tab_series();
-      });
-      Panel.execMenuOnce("shieldLeftNavigator-tab-microgame", () => {
-        return this.block_tab_microgame();
-      });
-      Panel.execMenuOnce("shieldLeftNavigator-tab-ai-search", () => {
-        return this.block_tab_ai_search();
-      });
-      Panel.execMenuOnce("shieldLeftNavigator-tab-activity", () => {
-        return this.block_tab_activity();
-      });
-      Panel.execMenuOnce("shieldLeftNavigator-panel-menu-setting", () => {
-        return this.block_panel_menu_setting();
-      });
-      Panel.execMenuOnce("shieldLeftNavigator-panel-menu-about", () => {
-        return this.block_panel_menu_about();
-      });
-      Panel.execMenuOnce("shieldLeftNavigator-panel-menu-q_a", () => {
-        return this.block_panel_menu_q_a();
-      });
-      Panel.execMenuOnce("shieldLeftNavigator-panel-menu-survey", () => {
-        return this.block_panel_menu_survey();
+      [
+        {
+          key: "shieldLeftNavigator-tab-home",
+          callback: () => this.block_tab_home(),
+        },
+        {
+          key: "shieldLeftNavigator-tab-recommend",
+          callback: () => this.block_tab_recommend(),
+        },
+        {
+          key: "shieldLeftNavigator-tab-follow",
+          callback: () => this.block_tab_follow(),
+        },
+        {
+          key: "shieldLeftNavigator-tab-friend",
+          callback: () => this.block_tab_friend(),
+        },
+        {
+          key: "shieldLeftNavigator-tab-user_self",
+          callback: () => this.block_tab_user_self(),
+        },
+        {
+          key: "shieldLeftNavigator-tab-live",
+          callback: () => this.block_tab_live(),
+        },
+        {
+          key: "shieldLeftNavigator-tab-vs",
+          callback: () => this.block_tab_vs(),
+        },
+        {
+          key: "shieldLeftNavigator-tab-series",
+          callback: () => this.block_tab_series(),
+        },
+        {
+          key: "shieldLeftNavigator-tab-microgame",
+          callback: () => this.block_tab_microgame(),
+        },
+        {
+          key: "shieldLeftNavigator-tab-ai-search",
+          callback: () => this.block_tab_ai_search(),
+        },
+        {
+          key: "shieldLeftNavigator-tab-activity",
+          callback: () => this.block_tab_activity(),
+        },
+        {
+          key: "shieldLeftNavigator-panel-menu-setting",
+          callback: () => this.block_panel_menu_setting(),
+        },
+        {
+          key: "shieldLeftNavigator-panel-menu-about",
+          callback: () => this.block_panel_menu_about(),
+        },
+        {
+          key: "shieldLeftNavigator-panel-menu-q_a",
+          callback: () => this.block_panel_menu_q_a(),
+        },
+        {
+          key: "shieldLeftNavigator-panel-menu-survey",
+          callback: () => this.block_panel_menu_survey(),
+        },
+      ].forEach((item) => {
+        Panel.execMenuOnce(item.key, item.callback);
       });
     },
     shieldLeftNavigator() {
@@ -1966,20 +1984,29 @@
   };
   var BlockPlayerRightToolbar = {
     init() {
-      Panel.execMenuOnce("dy-video-shieldPlaySwitchButton", () => {
-        return this.shieldPlaySwitchButton();
-      });
-      Panel.execMenuOnce("dy-video-blockAIDouYin", () => {
-        return this.blockAIDouYin();
-      });
-      Panel.execMenuOnce("dy-video-shieldListenDouYinButton", () => {
-        return this.blockListenDouYinButton();
-      });
-      Panel.execMenuOnce("dy-video-shieldRelatedRecommendationsButton", () => {
-        return this.blockRelatedRecommendationsButton();
-      });
-      Panel.execMenuOnce("dy-video-shieldMoreButton", () => {
-        return this.blockMoreButton();
+      [
+        {
+          key: "dy-video-shieldPlaySwitchButton",
+          callback: () => this.shieldPlaySwitchButton(),
+        },
+        {
+          key: "dy-video-blockAIDouYin",
+          callback: () => this.blockAIDouYin(),
+        },
+        {
+          key: "dy-video-shieldListenDouYinButton",
+          callback: () => this.blockListenDouYinButton(),
+        },
+        {
+          key: "dy-video-shieldRelatedRecommendationsButton",
+          callback: () => this.blockRelatedRecommendationsButton(),
+        },
+        {
+          key: "dy-video-shieldMoreButton",
+          callback: () => this.blockMoreButton(),
+        },
+      ].forEach((item) => {
+        Panel.execMenuOnce(item.key, item.callback);
       });
     },
     shieldPlaySwitchButton() {
@@ -2061,73 +2088,60 @@
   var isLivePage = () => DouYinRouter.isLive();
   var BlockTopNavigator = {
     init() {
-      Panel.execMenuOnce(
-        "shieldClientTip",
-        () => {
-          return this.shieldClientTip();
+      [
+        {
+          key: "shieldClientTip",
+          callback: () => this.shieldClientTip(),
+          listenUrlChange: true,
         },
-        void 0,
-        true
-      );
-      Panel.execMenuOnce(
-        "shieldFillingBricksAndStones",
-        () => {
-          return this.shieldFillingBricksAndStones();
+        {
+          key: "shieldFillingBricksAndStones",
+          callback: () => this.shieldFillingBricksAndStones(),
+          listenUrlChange: true,
         },
-        void 0,
-        true
-      );
-      Panel.execMenuOnce(
-        "shieldClient",
-        () => {
-          return this.shieldClient();
+        {
+          key: "shieldClient",
+          callback: () => this.shieldClient(),
+          listenUrlChange: true,
         },
-        void 0,
-        true
-      );
-      Panel.execMenuOnce(
-        "shieldNotifitation",
-        () => {
-          return this.shieldNotifitation();
+        {
+          key: "shieldNotifitation",
+          callback: () => this.shieldNotifitation(),
+          listenUrlChange: true,
         },
-        void 0,
-        true
-      );
-      Panel.execMenuOnce(
-        "shieldPrivateMessage",
-        () => {
-          return this.shieldPrivateMessage();
+        {
+          key: "shieldPrivateMessage",
+          callback: () => this.shieldPrivateMessage(),
+          listenUrlChange: true,
         },
-        void 0,
-        true
-      );
-      Panel.execMenuOnce(
-        "shieldSubmission",
-        () => {
-          return this.shieldSubmission();
+        {
+          key: "shieldSubmission",
+          callback: () => this.shieldSubmission(),
+          listenUrlChange: true,
         },
-        void 0,
-        true
-      );
-      Panel.execMenuOnce(
-        "shieldWallpaper",
-        () => {
-          return this.shieldWallpaper();
+        {
+          key: "shieldWallpaper",
+          callback: () => this.shieldWallpaper(),
+          listenUrlChange: true,
         },
-        void 0,
-        true
-      );
-      Panel.execMenuOnce("shield-topNav-rightMenu", () => {
-        return this.shieldRightMenu();
-      });
-      Panel.execMenuOnce("shield-topNav-rightMenu-more", () => {
-        return this.shieldRightMenuMore();
-      });
-      Panel.execMenuOnce("shield-topNav-rightMenu-loginAvatar", () => {
-        return this.shieldRightMenuLoginAvatar();
-      });
-      Panel.execMenuOnce("shield-topNav-ai-search", () => {
-        return this.shieldAISearch();
+        {
+          key: "shield-topNav-rightMenu",
+          callback: () => this.shieldRightMenu(),
+        },
+        {
+          key: "shield-topNav-rightMenu-more",
+          callback: () => this.shieldRightMenuMore(),
+        },
+        {
+          key: "shield-topNav-rightMenu-loginAvatar",
+          callback: () => this.shieldRightMenuLoginAvatar(),
+        },
+        {
+          key: "shield-topNav-ai-search",
+          callback: () => this.shieldAISearch(),
+        },
+      ].forEach((item) => {
+        Panel.execMenuOnce(item.key, item.callback, void 0, item.listenUrlChange);
       });
     },
     shieldFillingBricksAndStones() {
@@ -2322,879 +2336,6 @@
       log.success(`发现残留的手势返回hash，已清理 ==> ` + findValue);
     }
   };
-  var WAIT_TIMEOUT = 1e4;
-  var WAIT_INTERVAL = 250;
-  function getWaitTarget(target) {
-    if (typeof target === "string") return selector(target) ?? null;
-    if (typeof target === "function") return target() ?? null;
-    return target ?? null;
-  }
-  var waitReactPropsToSet = async (target, reactPropNameOrNameList, checkOption) => {
-    const optionList = Array.isArray(checkOption) ? checkOption : [checkOption];
-    const propNameList = Array.isArray(reactPropNameOrNameList) ? reactPropNameOrNameList : [reactPropNameOrNameList];
-    if (typeof target === "string") {
-      if ((await waitNode(target, WAIT_TIMEOUT)) == null) {
-        optionList.forEach((option) => {
-          option.failWait?.(true);
-        });
-        return;
-      }
-    }
-    const checkTarget = (option) => {
-      const $el = getWaitTarget(target);
-      if ($el == null)
-        return {
-          status: false,
-          isTimeout: true,
-          inst: void 0,
-          $el: void 0,
-        };
-      const reactInst = getReactInstance($el);
-      if (isNull(reactInst))
-        return {
-          status: false,
-          isTimeout: false,
-          inst: void 0,
-          $el,
-        };
-      const matchedPropName = propNameList.find((propName) => {
-        const reactPropInst = reactInst[propName];
-        if (reactPropInst == null) return false;
-        try {
-          return option.check(reactPropInst, $el);
-        } catch {
-          return false;
-        }
-      });
-      if (matchedPropName == null)
-        return {
-          status: false,
-          isTimeout: false,
-          inst: void 0,
-          $el,
-        };
-      return {
-        status: true,
-        isTimeout: false,
-        inst: reactInst[matchedPropName],
-        $el,
-      };
-    };
-    for (const option of optionList) {
-      if (option.msg) log.info(option.msg);
-      await waitPropertyByInterval(
-        () => getWaitTarget(target),
-        () => checkTarget(option).status,
-        WAIT_INTERVAL,
-        WAIT_TIMEOUT
-      );
-      const result = checkTarget(option);
-      if (result.status) option.set(result.inst, result.$el);
-      else option.failWait?.(result.isTimeout);
-    }
-  };
-  var ReactUtils = { waitReactPropsToSet };
-  var DouYinUser = {
-    $inited: false,
-    $uidApplied: false,
-    $uidFailed: false,
-    init() {
-      if (!this.$inited) {
-        this.$inited = true;
-        addStyle(block_default);
-      }
-      DOMUtils.onReady(() => {
-        Panel.execMenuOnce(
-          "dy-user-addShowUserUID",
-          () => {
-            return this.addShowUserUID();
-          },
-          void 0,
-          true
-        );
-      });
-    },
-    addShowUserUID() {
-      const nodeClassName = "gm-user-uid";
-      DouYinUser.$uidApplied = false;
-      DouYinUser.$uidFailed = false;
-      ReactUtils.waitReactPropsToSet(`[data-e2e="user-detail"] [data-e2e="user-info"]`, "reactFiber", {
-        msg: "显示UID",
-        check(reactInstance) {
-          return typeof reactInstance?.return?.memoizedProps?.userInfo?.uid === "string";
-        },
-        set(reactInstance, $target) {
-          const uid = reactInstance?.return?.memoizedProps?.userInfo?.uid;
-          DouYinUser.$uidApplied = true;
-          DouYinUser.$uidFailed = false;
-          $target.querySelectorAll(`.${nodeClassName}`).forEach(($node) => {
-            remove($node);
-          });
-          const $userUID = DOMUtils.createElement(
-            "p",
-            {
-              className: nodeClassName,
-              innerHTML: `
-							<span>UID：${uid}</span>
-						`,
-            },
-            {
-              style:
-                "color: var(--color-text-t3);margin-right: 20px;font-size: 12px;line-height: 20px;cursor: pointer;",
-            }
-          );
-          DOMUtils.on($userUID, "click", (event) => {
-            DOMUtils.preventEvent(event);
-            utils.copy(uid);
-            toast.success("复制成功");
-          });
-          $target.appendChild($userUID);
-        },
-        failWait(isTimeout) {
-          if (isTimeout) return;
-          DouYinUser.$uidFailed = true;
-          log.error("显示UID：未能从用户资料卡取到 uid");
-        },
-      });
-      return [
-        () => {
-          document.querySelectorAll(`.${nodeClassName}`).forEach(($node) => {
-            remove($node);
-          });
-        },
-      ];
-    },
-  };
-  function parseDuration(duration) {
-    const zeroPadding = function (num) {
-      if (num < 10) return `0${num}`;
-      else return num;
-    };
-    if (duration < 60) return `0:${zeroPadding(duration)}`;
-    else if (duration < 3600) return `${Math.floor(duration / 60)}:${zeroPadding(duration % 60)}`;
-    else {
-      const hours = Math.floor(duration / 3600);
-      const minutes = Math.floor(duration / 60) % 60;
-      const seconds = duration % 60;
-      return `${hours}:${zeroPadding(minutes)}:${zeroPadding(seconds)}`;
-    }
-  }
-  var DouYinVideoPlayer = {
-    $qualityApplied: false,
-    $qualityFailed: false,
-    init() {
-      DOMUtils.onReady(() => {
-        Panel.exec(
-          "dy-video-chooseVideoDefinition",
-          () => {
-            return this.chooseQuality(Panel.getValue("dy-video-chooseVideoDefinition"));
-          },
-          () =>
-            DouYinRouter.isIndex() &&
-            !DouYinRouter.isJingxuan() &&
-            Panel.getValue("dy-video-chooseVideoDefinition") !== -999,
-          true
-        ).then((result) => {
-          if (result)
-            Panel.addUrlChangeWithExecMenuOnceListener("dy-video-chooseVideoDefinition", () => {
-              result.reload();
-            });
-        });
-        Panel.execMenuOnce(
-          "dy-video-waitToRemovePauseDialog",
-          () => {
-            if (!DouYinRouter.isIndex() || DouYinRouter.isJingxuan()) return;
-            return this.waitToRemovePauseDialog();
-          },
-          void 0,
-          true
-        );
-        Panel.execMenuOnce("dy-video-allowSelectTitleText", () => {
-          return this.allowSelectTitleText();
-        });
-        Panel.execMenuOnce(
-          "dy-video-commentTimeJump",
-          () => {
-            if (!DouYinRouter.isIndex() || DouYinRouter.isJingxuan()) return;
-            return this.commentTimeJump();
-          },
-          void 0,
-          true
-        );
-        Panel.execMenuOnce(
-          "dy-video-showLikeCommentCollectShareCount",
-          () => {
-            if (!DouYinRouter.isIndex() || DouYinRouter.isJingxuan()) return;
-            return this.showCompleteLikeCommentCollectShareCount();
-          },
-          void 0,
-          true
-        );
-      });
-    },
-    waitToRemovePauseDialog() {
-      const notifiedSet = new WeakSet();
-      const closedSet = new WeakSet();
-      const checkDialogToClose = ($ele, from) => {
-        if (isScriptNode($ele)) return;
-        const eleText = DOMUtils.text($ele);
-        if (!eleText.includes("长时间无操作") || !eleText.includes("暂停播放")) return;
-        if (closedSet.has($ele)) return;
-        if (!notifiedSet.has($ele)) {
-          notifiedSet.add($ele);
-          toast.info(`检测${from}：出现【长时间无操作，已暂停播放】弹窗`);
-        }
-        let closeDialogFn = null;
-        const $rect = utils.getReactInstance($ele);
-        if (typeof $rect.reactContainer === "object" && $rect.reactContainer != null)
-          closeDialogFn =
-            utils.queryProperty($rect.reactContainer, (obj) => {
-              if (typeof obj?.["onClose"] === "function")
-                return {
-                  isFind: true,
-                  data: obj["onClose"],
-                };
-              else if (typeof obj?.["memoizedProps"]?.["onClose"] === "function")
-                return {
-                  isFind: true,
-                  data: obj["memoizedProps"]["onClose"],
-                };
-              else
-                return {
-                  isFind: false,
-                  data: obj?.["child"],
-                };
-            }) ?? $rect?.reactContainer?.memoizedState?.element?.props?.children?.props?.onClose;
-        if (typeof closeDialogFn !== "function" && typeof $rect.reactProps === "object" && $rect.reactProps != null)
-          closeDialogFn = utils.queryProperty($rect.reactProps, (obj) => {
-            if (typeof obj?.["props"]?.["onClose"] === "function")
-              return {
-                isFind: true,
-                data: obj["props"]["onClose"],
-              };
-            else {
-              const children = obj?.["props"]?.["children"] ?? obj?.["children"];
-              return {
-                isFind: false,
-                data: Array.isArray(children) ? children[0] : children,
-              };
-            }
-          });
-        if (typeof closeDialogFn !== "function" && typeof $rect.reactFiber === "object" && $rect.reactFiber != null)
-          closeDialogFn = utils.queryProperty($rect.reactFiber, (obj) => {
-            if (typeof obj?.["onClose"] === "function")
-              return {
-                isFind: true,
-                data: obj["onClose"],
-              };
-            else if (typeof obj?.["memoizedProps"]?.["onClose"] === "function")
-              return {
-                isFind: true,
-                data: obj["memoizedProps"]["onClose"],
-              };
-            else
-              return {
-                isFind: false,
-                data: obj?.["return"],
-              };
-          });
-        if (typeof closeDialogFn === "function") {
-          closedSet.add($ele);
-          closeDialogFn();
-          toast.success(`检测${from}：调用函数关闭【长时间无操作，已暂停播放】弹窗`);
-        }
-      };
-      const waitToRemovePauseDialog = getDynamicValue("dy-video-waitToRemovePauseDialog");
-      const lockFn = new utils.LockFunction(() => {
-        if (!waitToRemovePauseDialog.value) return;
-        $$(`.basePlayerContainer xg-bar.xg-right-bar + div`).forEach(($el) => {
-          checkDialogToClose($el, "1");
-        });
-        $$(`.basePlayerContainer div:has(>div):contains("长时间无操作")`).forEach(($el) => {
-          checkDialogToClose($el, "2");
-        });
-        $$(`.semi-portal > div:contains("长时间无操作")`).forEach(($el) => {
-          checkDialogToClose($el, "3");
-        });
-        $$(`body > div:not([id="root"]):not(:empty):contains("长时间无操作")`).forEach(($el) => {
-          checkDialogToClose($el, "4");
-        });
-      }, 400);
-      const observer = utils.mutationObserverBySelector(
-        [".basePlayerContainer", "#slidelist", ".semi-portal", "body > div[elementtiming='element-timing']"],
-        {
-          config: {
-            subtree: true,
-            childList: true,
-          },
-          immediate: true,
-          callback: () => {
-            lockFn.run();
-          },
-        }
-      );
-      return [
-        () => {
-          observer?.disconnect();
-        },
-        waitToRemovePauseDialog.destroy,
-      ];
-    },
-    allowSelectTitleText() {
-      const listener = DOMUtils.on(
-        document,
-        ["pointerdown", "pointerup"],
-        '.video-info-detail[data-e2e="video-info"] .title[data-e2e="video-desc"]',
-        (evt) => {
-          DOMUtils.preventEvent(evt, true);
-        },
-        {
-          capture: true,
-          overrideTarget: false,
-        }
-      );
-      return [
-        addStyle(`
-      .video-info-detail[data-e2e="video-info"] .title[data-e2e="video-desc"]{
-        user-select: all !important;
-        pointer-events: auto !important;
-      }
-      `),
-        () => {
-          listener.off();
-        },
-      ];
-    },
-    commentTimeJump() {
-      const transformTime = (time) => {
-        const timeArr = time.split(":");
-        if (timeArr.length !== 2 && timeArr.length !== 3) return;
-        const second = parseInt(timeArr[timeArr.length - 1]);
-        const minute = parseInt(timeArr[timeArr.length - 2]);
-        return (timeArr.length === 3 ? parseInt(timeArr[0]) : 0) * 60 * 60 + minute * 60 + second;
-      };
-      const timeRegExpSource = "\\d{1,2}:[0-5][0-9]:[0-5][0-9]|[0-5]?[0-9]:[0-5][0-9]";
-      const timeRegExpSearch = new RegExp(timeRegExpSource);
-      const timeRegExpGlobal = new RegExp(timeRegExpSource, "g");
-      const processCommentElement = ($comment) => {
-        if ($comment.hasAttribute("data-dy-time-processed")) return;
-        $comment.setAttribute("data-dy-time-processed", "true");
-        const walker = document.createTreeWalker($comment, NodeFilter.SHOW_TEXT, {
-          acceptNode: (node) => {
-            const text = node.textContent || "";
-            if (!timeRegExpSearch.test(text)) return NodeFilter.FILTER_REJECT;
-            if (node.parentElement?.closest("[data-click-from='title']")) return NodeFilter.FILTER_REJECT;
-            return NodeFilter.FILTER_ACCEPT;
-          },
-        });
-        const textNodes = [];
-        let node;
-        while ((node = walker.nextNode())) textNodes.push(node);
-        textNodes.forEach((textNode) => {
-          const originalText = textNode.textContent || "";
-          let hasTimeMatch = false;
-          const processedText = originalText.replace(timeRegExpGlobal, (match) => {
-            const timestamp = transformTime(match);
-            if (typeof timestamp === "number" && !isNaN(timestamp)) {
-              hasTimeMatch = true;
-              return `<span class="dy-comment-time" data-time="${timestamp}">${match}</span>`;
-            }
-            return match;
-          });
-          if (hasTimeMatch && processedText !== originalText) {
-            const wrapper = DOMUtils.createElement("span", { innerHTML: processedText });
-            const parent = textNode.parentNode;
-            if (parent) parent.replaceChild(wrapper, textNode);
-          }
-        });
-      };
-      const handleTimeClick = (event, $click) => {
-        if (!$click) return;
-        DOMUtils.preventEvent(event);
-        const timeStr = $click.getAttribute("data-time") || "0";
-        const jumpTimeDuration = parseInt(timeStr);
-        if (!isNaN(jumpTimeDuration) && jumpTimeDuration >= 0) {
-          let $video = null;
-          if (DouYinRouter.isVideo()) {
-            const $videoContainer = $click.closest('[data-e2e="video-detail"]');
-            if (!$videoContainer) {
-              toast.error("未找到视频容器");
-              return;
-            }
-            $video = $videoContainer.querySelector('[data-e2e="player-container"] video');
-          } else {
-            const $videoContainer = $click.closest(".sliderVideo") || $click.closest('[data-e2e="feed-active-video"]');
-            if (!$videoContainer) {
-              toast.error("未找到视频容器");
-              return;
-            }
-            $video = $videoContainer.querySelector("video");
-          }
-          if (!$video) {
-            toast.error("未找到视频元素");
-            return;
-          }
-          const jumpTimeDurationStr = parseDuration(jumpTimeDuration);
-          if (jumpTimeDuration > $video.duration) {
-            toast.error(`该跳转时间超出视频最大播放时长: ${timeStr} => ${jumpTimeDurationStr}`);
-            return;
-          }
-          $video.currentTime = jumpTimeDuration;
-        }
-      };
-      const listener = DOMUtils.on(document, "click", ".dy-comment-time", handleTimeClick, {
-        capture: true,
-        overrideTarget: false,
-      });
-      const lockFn = new utils.LockFunction(() => {
-        if (DouYinRouter.isLive()) return;
-        $$('[data-e2e="comment-item"]:not([data-dy-time-processed])').forEach(($commentItem) => {
-          processCommentElement($commentItem);
-        });
-      }, 400);
-      const observer = utils.mutationObserverBySelector(['[data-e2e="comment-list"]'], {
-        config: {
-          subtree: true,
-          childList: true,
-        },
-        immediate: true,
-        callback: () => {
-          lockFn.run();
-        },
-      });
-      const timer = setInterval(() => {
-        if (document.hidden) return;
-        lockFn.run();
-      }, 1e3);
-      return [
-        addStyle(`
-        .dy-comment-time{
-          cursor: pointer;
-          color: #48a4ff !important;
-          text-decoration: none;
-          margin-right: .2em;
-        }
-      `),
-        () => {
-          clearInterval(timer);
-          listener.off();
-          observer?.disconnect();
-          $$('[data-e2e="comment-item"][data-dy-time-processed]').forEach(($commentItem) => {
-            $commentItem.removeAttribute("data-dy-time-processed");
-          });
-          $$('[data-e2e="comment-item"] .dy-comment-time').forEach(($time) => {
-            DOMUtils.html($time, DOMUtils.text($time));
-          });
-        },
-      ];
-    },
-    showCompleteLikeCommentCollectShareCount() {
-      const lockFn = new utils.LockFunction(() => {
-        [...$$(".basePlayerContainer:not([data-show-full-count])")].forEach(($basePlayerContainer) => {
-          const basePlayerContainerReactFiber = utils.getReactInstance($basePlayerContainer)?.reactFiber;
-          if (!basePlayerContainerReactFiber) {
-            log.error("获取rectFiber属性失败", {
-              $basePlayerContainer,
-              basePlayerContainerReactFiber,
-            });
-            return;
-          }
-          const awemeInfo = utils.queryProperty(basePlayerContainerReactFiber, (target) => {
-            if (typeof target.memoizedProps === "object" && target.memoizedProps != null) {
-              if (typeof target.memoizedProps.awemeInfo === "object" && target.memoizedProps.awemeInfo != null)
-                return {
-                  isFind: true,
-                  data: target.memoizedProps.awemeInfo,
-                };
-              else if (typeof target.return === "object" && target.return != null)
-                return {
-                  isFind: false,
-                  data: target.return,
-                };
-              else
-                return {
-                  isFind: false,
-                  data: null,
-                };
-            } else
-              return {
-                isFind: false,
-                data: null,
-              };
-          });
-          if (!awemeInfo) {
-            log.error("获取awemeInfo属性失败", {
-              $basePlayerContainer,
-              basePlayerContainerReactFiber,
-            });
-            return;
-          }
-          const stats = awemeInfo.stats;
-          if (!stats) {
-            log.error("获取stats属性失败", {
-              $basePlayerContainer,
-              awemeInfo,
-            });
-            return;
-          }
-          let $digg, $comment, $collect, $share;
-          if (DouYinRouter.isVideo()) {
-            $digg = $(
-              '[data-e2e="detail-video-info"] div:has(>[data-e2e="video-share-icon-container"]) > div:nth-child(1) > span:not(:has(>*))'
-            );
-            $comment = $(
-              '[data-e2e="detail-video-info"] div:has(>[data-e2e="video-share-icon-container"]) > div:nth-child(2) > span:not(:has(>*))'
-            );
-            $collect = $(
-              '[data-e2e="detail-video-info"] div:has(>[data-e2e="video-share-icon-container"]) > div:nth-child(3) > span:not(:has(>*))'
-            );
-            $share = $(
-              '[data-e2e="detail-video-info"] div:has(>[data-e2e="video-share-icon-container"]) > div:nth-child(4) > span:not(:has(>*))'
-            );
-          } else {
-            $digg = $basePlayerContainer.querySelector('[data-e2e="video-player-digg"] > div:last-child:not(:has(>*))');
-            $comment = $basePlayerContainer.querySelector(
-              '[data-e2e="feed-comment-icon"] > div:last-child:not(:has(>*))'
-            );
-            $collect = $basePlayerContainer.querySelector(
-              '[data-e2e="video-player-collect"] > div:last-child:not(:has(>*))'
-            );
-            $share = $basePlayerContainer.querySelector(
-              '[data-e2e="video-player-share"] > div:last-child:not(:has(>*))'
-            );
-          }
-          let hasApplied = false;
-          if ($digg) {
-            DOMUtils.text($digg, stats.diggCount);
-            hasApplied = true;
-          }
-          if ($comment) {
-            DOMUtils.text($comment, stats.commentCount);
-            hasApplied = true;
-          }
-          if ($collect) {
-            DOMUtils.text($collect, stats.collectCount);
-            hasApplied = true;
-          }
-          if ($share) {
-            DOMUtils.text($share, stats.shareCount);
-            hasApplied = true;
-          }
-          if (!hasApplied) {
-            log.error("未找到点赞/评论/收藏/分享数量元素", { $basePlayerContainer });
-            return;
-          }
-          $basePlayerContainer.setAttribute("data-show-full-count", "true");
-        });
-      }, 400);
-      const observer = utils.mutationObserverBySelector(["#slidelist", '[data-e2e="video-detail"]'], {
-        config: {
-          subtree: true,
-          childList: true,
-        },
-        immediate: true,
-        callback: () => {
-          lockFn.run();
-        },
-      });
-      return () => {
-        observer?.disconnect();
-        $$(".basePlayerContainer[data-show-full-count]").forEach(($basePlayerContainer) => {
-          $basePlayerContainer.removeAttribute("data-show-full-count");
-        });
-      };
-    },
-    chooseQuality(mode = 0) {
-      log.info("选择视频清晰度: " + mode);
-      const maxHeight = {
-        [-2]: 2160,
-        [-1]: 1440,
-        0: 0,
-        1: 1080,
-        2: 720,
-        3: 540,
-        4: 360,
-      }[mode];
-      if (maxHeight == null) {
-        DouYinVideoPlayer.$qualityApplied = false;
-        DouYinVideoPlayer.$qualityFailed = false;
-        return;
-      }
-      const MENU_SELECTOR = "xg-icon.xgplayer-playclarity-setting, dy-icon.douyin-player-playclarity-setting";
-      const OPTION_SELECTOR = ".gear .virtual > .item";
-      const namedHeights = new Map([
-        ["2K", 1440],
-        ["4K", 2160],
-        ["8K", 4320],
-        ["高清", 1080],
-        ["清晰", 720],
-        ["流畅", 540],
-        ["极速", 360],
-        ["智能", 0],
-        ["自动", 0],
-      ]);
-      const getHeight = (label) => {
-        const pixels = /(\d{3,4})\s*P\b/i.exec(label);
-        if (pixels) return Number(pixels[1]);
-        const kilo = /\b([248])\s*K\b/i.exec(label);
-        return namedHeights.get(kilo ? `${kilo[1]}K` : label.trim()) ?? -1;
-      };
-      const isAvailable = ($item) =>
-        !$item.matches('[disabled], [aria-disabled="true"], .disabled') &&
-        !$item.querySelector('.login, .loginV2, [aria-disabled="true"]') &&
-        !/登录|会员专享|付费/.test($item.textContent || "");
-      const isVisible = ($el) => {
-        const rect = $el.getBoundingClientRect();
-        if (rect.width <= 0 || rect.height <= 0) return false;
-        const style = getComputedStyle($el);
-        return style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity || "1") > 0;
-      };
-      const getActiveMenu = () => {
-        const getPlayer = ($menu) => $menu.closest(".xgplayer, .douyin-player, .basePlayerContainer");
-        const isInViewport = ($player) => {
-          const rect = $player.getBoundingClientRect();
-          return (
-            rect.width > 0 &&
-            rect.height > 0 &&
-            rect.bottom > 0 &&
-            rect.top < window.innerHeight &&
-            rect.right > 0 &&
-            rect.left < window.innerWidth
-          );
-        };
-        const $menuList = $$(MENU_SELECTOR).filter(($menu) => {
-          const $player = getPlayer($menu);
-          if ($player == null || $player.closest('[data-e2e="feed-live"]')) return false;
-          return isVisible($player) && isInViewport($player);
-        });
-        if ($menuList.length === 0) return null;
-        const $activeMenu = $menuList.find(($menu) => $menu.closest('[data-e2e="feed-active-video"]'));
-        if ($activeMenu != null) return $activeMenu;
-        const $detailMenu = $menuList.find(($menu) => $menu.closest('[data-e2e="video-detail"]'));
-        if ($detailMenu != null) return $detailMenu;
-        for (const $menu of $menuList) {
-          const $video = getPlayer($menu)?.querySelector("video");
-          if ($video != null && !$video.paused) return $menu;
-        }
-        return $menuList[0] ?? null;
-      };
-      const stateMap = new WeakMap();
-      const getState = ($menu) => {
-        const key =
-          Array.from($menu.classList).find((name) => name.includes("playclarity-setting-unique-")) ??
-          $menu.closest("[data-e2e-vid]")?.getAttribute("data-e2e-vid") ??
-          location.href;
-        let state = stateMap.get($menu);
-        if (state == null || state.key !== key) {
-          state = {
-            key,
-            manual: false,
-            target: "",
-            attempts: 0,
-            retryAt: 0,
-          };
-          stateMap.set($menu, state);
-        }
-        return state;
-      };
-      const apply = () => {
-        if (document.hidden) return;
-        const $menu = getActiveMenu();
-        if ($menu == null) return;
-        const state = getState($menu);
-        if (state.manual) return;
-        const $best = $$(OPTION_SELECTOR, $menu)
-          .filter(isAvailable)
-          .map(($item) => ({
-            $item,
-            height: getHeight(($item.textContent || "").trim()),
-            hdr: /HDR/i.test($item.textContent || ""),
-          }))
-          .filter(({ height }) => height >= 0 && height <= maxHeight)
-          .sort((a, b) => b.height - a.height || Number(a.hdr) - Number(b.hdr))[0];
-        if ($best == null) return;
-        if ($best.$item.classList.contains("selected")) {
-          DouYinVideoPlayer.$qualityApplied = true;
-          DouYinVideoPlayer.$qualityFailed = false;
-          return;
-        }
-        const label = ($best.$item.textContent || "").trim();
-        if (state.target !== label) {
-          state.target = label;
-          state.attempts = 0;
-          state.retryAt = 0;
-        }
-        if (state.attempts >= 3 || performance.now() < state.retryAt) return;
-        state.attempts++;
-        state.retryAt = performance.now() + 2500;
-        $best.$item.click();
-        DouYinVideoPlayer.$qualityApplied = true;
-        DouYinVideoPlayer.$qualityFailed = false;
-        log.success("设置当前视频的清晰度: " + label);
-      };
-      const manualListener = DOMUtils.on(
-        document,
-        "click",
-        OPTION_SELECTOR,
-        (event, $item) => {
-          if (!event.isTrusted || $item == null) return;
-          const $menu = $item.closest(MENU_SELECTOR);
-          if ($menu == null || !isAvailable($item)) return;
-          getState($menu).manual = true;
-        },
-        {
-          capture: true,
-          overrideTarget: false,
-        }
-      );
-      const playingListener = DOMUtils.on(document, "playing", apply, { capture: true });
-      const visibilityListener = DOMUtils.on(document, "visibilitychange", apply);
-      apply();
-      const timer = window.setInterval(apply, 1e3);
-      return [manualListener.off, playingListener.off, visibilityListener.off, () => window.clearInterval(timer)];
-    },
-  };
-  var FEATURE_CHECK_KEY = "dy-common-feature-check";
-  var FIRST_CHECK_DELAY = 3e3;
-  var PENDING_RETRY_DELAY = 4e3;
-  var MAX_PENDING_ROUND = 3;
-  var RECHECK_DELAY = 2500;
-  var timerList = [];
-  var pendingRound = 0;
-  function clearTimers() {
-    timerList.forEach((timer) => clearTimeout(timer));
-    timerList = [];
-  }
-  function schedule(delay, callback) {
-    const timer = setTimeout(() => {
-      timerList = timerList.filter((item) => item !== timer);
-      callback();
-    }, delay);
-    timerList.push(timer);
-  }
-  function findViewText(views, key) {
-    for (const view of views)
-      if (view.type === "container" || view.type === "deepMenu") {
-        const result = findViewText(view.views, key);
-        if (result != null) return result;
-      } else if (view.type !== "own" && view.key === key && view.text != null && view.text !== "") return view.text;
-  }
-  function findMenuText(key) {
-    for (const config of Panel.$data.contentConfigList) {
-      const text = findViewText(config.views, key);
-      if (text != null) return text;
-    }
-    return key;
-  }
-  var CHECK_OVERRIDES = {
-    "live-chooseQuality": (defaultResult) => (Panel.getValue("live-chooseQuality") === "auto" ? true : defaultResult),
-    "dy-user-addShowUserUID": () => {
-      if (DouYinUser.$uidFailed) return false;
-      if (DouYinUser.$uidApplied) return true;
-      return "pending";
-    },
-    "dy-video-chooseVideoDefinition": () => {
-      if (DouYinVideoPlayer.$qualityFailed) return false;
-      if (DouYinVideoPlayer.$qualityApplied) return true;
-      return "pending";
-    },
-  };
-  function checkKey(key, resourceCount) {
-    const defaultResult = resourceCount > 0;
-    const override = CHECK_OVERRIDES[key];
-    return override ? override(defaultResult) : defaultResult;
-  }
-  function getKeyDomain(key) {
-    if (key.startsWith("live-") || key.startsWith("dy-live-")) return "live";
-    if (key.startsWith("dy-video-")) return "video";
-    if (key.startsWith("dy-user-")) return "user";
-    return "common";
-  }
-  function getCurrentDomainList() {
-    const domainList = ["common"];
-    if (DouYinRouter.isLive()) {
-      domainList.push("live");
-      return domainList;
-    }
-    if (DouYinRouter.isUser()) {
-      domainList.push("user");
-      return domainList;
-    }
-    if (DouYinRouter.isIndex() && !DouYinRouter.isJingxuan()) domainList.push("video");
-    return domainList;
-  }
-  function verifyReloadResult(failedList) {
-    const stateMap = new Map(Panel.getMenuExecStateList().map((state) => [state.keyList.join(","), state]));
-    const fixedNameList = [];
-    const stillFailedNameList = [];
-    for (const item of failedList) {
-      const state = stateMap.get(item.key);
-      if (state == null || !state.enable) continue;
-      const result = checkKey(item.key, state.resourceCount);
-      if (result === "pending") continue;
-      (result ? fixedNameList : stillFailedNameList).push(item.text);
-    }
-    if (fixedNameList.length > 0) {
-      log.success("功能自检：已重新生效", fixedNameList);
-      toast.success(`已重新生效：${fixedNameList.join("、")}`, 5e3);
-    }
-    if (stillFailedNameList.length > 0) {
-      log.error("功能自检：重新生效失败", stillFailedNameList);
-      toast.error(`仍无法生效：${stillFailedNameList.join("、")}`, 8e3);
-    }
-  }
-  function checkFeature(isManual) {
-    let pendingCount = 0;
-    const failedList = [];
-    const domainList = getCurrentDomainList();
-    for (const state of Panel.getMenuExecStateList()) {
-      if (state.keyList.length !== 1 || !state.enable) continue;
-      const key = state.keyList[0];
-      if (!domainList.includes(getKeyDomain(key))) continue;
-      const result = checkKey(key, state.resourceCount);
-      if (result === "pending") {
-        pendingCount++;
-        continue;
-      }
-      if (!result)
-        failedList.push({
-          key,
-          text: findMenuText(key),
-          reload: state.reload,
-        });
-    }
-    if (pendingCount > 0 && pendingRound < MAX_PENDING_ROUND) {
-      pendingRound++;
-      schedule(PENDING_RETRY_DELAY, () => checkFeature(isManual));
-      return;
-    }
-    pendingRound = 0;
-    if (failedList.length === 0) {
-      if (isManual) toast.success("功能自检通过，未发现未生效的功能");
-      else log.success("功能自检通过");
-      return;
-    }
-    const nameList = failedList.map((item) => item.text);
-    log.warn("功能自检发现未生效的功能", nameList);
-    toast.warning(`检测到 ${failedList.length} 项功能未生效，正在尝试重新生效：${nameList.join("、")}`, 6e3);
-    failedList.forEach((item) => item.reload());
-    schedule(RECHECK_DELAY, () => verifyReloadResult(failedList));
-  }
-  var DouYinFeatureCheck = {
-    init() {
-      if (!Panel.getValue(FEATURE_CHECK_KEY)) return;
-      clearTimers();
-      pendingRound = 0;
-      DOMUtils.onReady(() => {
-        schedule(FIRST_CHECK_DELAY, () => checkFeature(false));
-      });
-    },
-    runNow() {
-      clearTimers();
-      pendingRound = 0;
-      checkFeature(true);
-    },
-  };
   var DouYinRouterChangeData = {
     beforeURL: void 0,
     currentURL: globalThis.location.href,
@@ -3226,7 +2367,7 @@
       only_fans_club: false,
       min_pay_grade: 0,
       blacklist_uid: "",
-      blacklist: [],
+      blacklist: new Set(),
       $blacklistTextarea: null,
       $ruleTextarea: null,
       $checkedRows: new WeakMap(),
@@ -3306,10 +2447,12 @@
       this.invalidateCheckCache();
     },
     compileBlacklist(rawBlacklist) {
-      return String(rawBlacklist || "")
-        .split(/[\s,;]+/)
-        .map((item) => item.trim())
-        .filter((item) => item && item.charAt(0) !== "#");
+      return new Set(
+        String(rawBlacklist || "")
+          .split(/[\s,;]+/)
+          .map((item) => item.trim())
+          .filter((item) => item && item.charAt(0) !== "#")
+      );
     },
     getBlacklist() {
       return _GM_getValue(this.key_blacklist_uid, "");
@@ -3324,7 +2467,7 @@
     addBlacklistUid(uid) {
       if (!uid) return false;
       if (!this.$data.blacklist_uid) this.initBlacklist();
-      if (this.$data.blacklist.includes(uid)) return false;
+      if (this.$data.blacklist.has(uid)) return false;
       const lines = String(this.$data.blacklist_uid || "")
         .split("\n")
         .map((line) => line.trim())
@@ -3376,7 +2519,7 @@
       const lines = [
         `当前主播=${anchorId || "(未取到)"}`,
         `聊天区条目=${$itemList.length}`,
-        `开关 仅粉丝团=${this.$data.only_fans_club ? "开" : "关"} | 消费等级下限=${this.$data.min_pay_grade || "关"} | 屏蔽 uid=${this.$data.blacklist.length} 条 | 屏蔽规则=${this.$data.rule.length} 条`,
+        `开关 仅粉丝团=${this.$data.only_fans_club ? "开" : "关"} | 消费等级下限=${this.$data.min_pay_grade || "关"} | 屏蔽 uid=${this.$data.blacklist.size} 条 | 屏蔽规则=${this.$data.rule.length} 条`,
         "",
       ];
       if ($itemList.length === 0) {
@@ -3405,7 +2548,8 @@
         const clubAnchorId = String(fansClubData?.anchor_id || "");
         const isFansClub = level > 0 && (!anchorId || clubAnchorId === anchorId);
         const method = messageInst?.method ?? common.method;
-        const uid = this.getUserId(user);
+        const uidList = this.getUserIdList(user);
+        const uid = uidList[0] || "";
         const msgId = common.msg_id ?? common.msgId ?? common.msg_id_str ?? "-";
         let fansClubText = "(无)";
         try {
@@ -3417,7 +2561,7 @@
           `#${dataIndex} [${isFansClub ? "粉丝团" : "非成员"}] ${content.slice(0, 60) || common.describe || "(无正文)"}`,
           `  消息 method=${method ?? "-"} | common.method=${common.method ?? "-"} | msgId=${msgId} | chat_by=${payload.chat_by ?? "-"} | biz_scene=${payload.biz_scene ?? "-"} | 顶层键=${Object.keys(messageInst).join(",")}`,
           `  用户 uid=${uid || "-"} | 昵称=${user.nickname ?? user.nickName ?? "-"} | 消费等级=${Number(user.pay_grade?.level || 0)} | 粉丝团=${fansClubText}`,
-          `  判定 发言类=${this.isUserChatLike(payload, method) ? "是" : "否"} | 团主播=${clubAnchorId || "-"} | 当前主播=${anchorId || "-"} | 灯牌=${this.getFansClubBadgeInfo($item)} | 在黑名单=${uid && this.$data.blacklist.includes(uid) ? "是" : "否"}`,
+          `  判定 发言类=${this.isUserChatLike(payload, method) ? "是" : "否"} | 团主播=${clubAnchorId || "-"} | 当前主播=${anchorId || "-"} | 灯牌=${this.getFansClubBadgeInfo($item)} | 在黑名单=${uidList.some((item) => this.$data.blacklist.has(item)) ? "是" : "否"}`,
           `  行 data-index=${dataIndex} | 文本=${rowText}`,
           ""
         );
@@ -3433,9 +2577,15 @@
         return "";
       }
     },
+    getUserIdList(user) {
+      if (!user) return [];
+      const uidList = [user.id, user.id_str, user.uid]
+        .filter((value) => value != null && String(value) !== "")
+        .map((value) => String(value));
+      return Array.from(new Set(uidList));
+    },
     getUserId(user) {
-      if (!user) return "";
-      return String(user.id || user.id_str || "");
+      return this.getUserIdList(user)[0] || "";
     },
     isCurrentAnchorFansClub(user) {
       const fansClubData = user?.fans_club?.data;
@@ -3454,7 +2604,7 @@
         data.block_room_message ||
         data.only_fans_club ||
         data.min_pay_grade > 0 ||
-        data.blacklist.length > 0 ||
+        data.blacklist.size > 0 ||
         data.rule.length > 0
       );
     },
@@ -3481,7 +2631,12 @@
         if ($item == null || $item.hasAttribute("data-is-filter")) return;
         $itemSet.add($item);
       };
-      for (const mutation of mutations)
+      for (const mutation of mutations) {
+        if (mutation.type === "characterData") {
+          const $owner = mutation.target.parentElement?.closest(".webcast-chatroom___item");
+          if ($owner != null) addItem($owner);
+          continue;
+        }
         for (const node of mutation.addedNodes) {
           const $el = node.nodeType === 1 ? node : node.parentElement;
           if ($el == null) continue;
@@ -3492,6 +2647,7 @@
           }
           $el.querySelectorAll(".webcast-chatroom___item").forEach(addItem);
         }
+      }
       return Array.from($itemSet);
     },
     getChatItemList() {
@@ -3548,9 +2704,8 @@
       let flag = false;
       const user = payload?.user;
       if (this.isUserChatLike(payload, method)) {
-        if (this.$data.blacklist.length !== 0) {
-          const uid = this.getUserId(user);
-          if (uid && this.$data.blacklist.includes(uid)) flag = true;
+        if (this.$data.blacklist.size !== 0) {
+          if (this.getUserIdList(user).some((uid) => this.$data.blacklist.has(uid))) flag = true;
         }
         if (!flag && this.$data.only_fans_club && !this.isCurrentAnchorFansClub(user)) flag = true;
         if (!flag && this.$data.min_pay_grade > 0) {
@@ -3595,7 +2750,7 @@
   var DouYinLiveMessage = {
     filterMessage() {
       const runFilter = (mutations) => {
-        if (!DouYinRouter.isLive()) return;
+        if (!DouYinRouter.isLiveRoom()) return;
         DouYinLiveMessageFilter.change(mutations);
       };
       DouYinLiveMessageFilter.init();
@@ -3603,6 +2758,7 @@
         config: {
           childList: true,
           subtree: true,
+          characterData: true,
         },
         callback: (mutations) => {
           runFilter(mutations);
@@ -3769,7 +2925,7 @@
       Panel.execMenuOnce(
         "dy-live-collapsibleVipSeats",
         () => {
-          if (!DouYinRouter.isLive()) return;
+          if (!DouYinRouter.isLiveRoom()) return;
           return this.collapsibleVipSeats();
         },
         void 0,
@@ -3800,7 +2956,7 @@
       };
       sync();
       const timer = setInterval(() => {
-        if (document.hidden || !DouYinRouter.isLive()) return;
+        if (document.hidden || !DouYinRouter.isLiveRoom()) return;
         sync();
       }, 500);
       const listener = DOMUtils.on(
@@ -4054,9 +3210,17 @@
   }
   var DouYinUserBlock = {
     $reqList: [],
+    $lastCaptureAt: 0,
     $blockFunction: null,
     getRequireList(refresh = false) {
-      if (refresh || this.$reqList.length === 0) this.$reqList = captureWebpackRequireList();
+      if (this.$reqList.length === 0) {
+        this.$reqList = captureWebpackRequireList();
+        this.$lastCaptureAt = Date.now();
+        return this.$reqList;
+      }
+      if (!refresh || Date.now() - this.$lastCaptureAt < 2e3) return this.$reqList;
+      this.$reqList = captureWebpackRequireList();
+      this.$lastCaptureAt = Date.now();
       return this.$reqList;
     },
     locate() {
@@ -4152,7 +3316,7 @@
         true
       );
       setInterval(() => {
-        if (document.hidden || !DouYinRouter.isLive()) return;
+        if (document.hidden || !DouYinRouter.isLiveRoom()) return;
         this.scanMenu();
       }, 500);
     },
@@ -4332,6 +3496,10 @@
       const selection = window.getSelection();
       const text = selection ? String(selection).trim() : "";
       if (!text || !selection || selection.rangeCount === 0) {
+        this.hideButton();
+        return;
+      }
+      if (!Panel.getValue("live-danmu-shield-rule-enable")) {
         this.hideButton();
         return;
       }
@@ -4706,7 +3874,7 @@
       Panel.showPanel(configList, `${SCRIPT_NAME}-聊天室消息过滤器`);
     },
     syncEntry() {
-      if (!DouYinRouter.isLive() || DouYinRouter.isLiveUCenter() || !Panel.getValue("live-danmu-filter-entry-show")) {
+      if (!DouYinRouter.isLiveRoom() || !Panel.getValue("live-danmu-filter-entry-show")) {
         this.removeEntry();
         return;
       }
@@ -4852,7 +4020,7 @@
         Panel.execMenuOnce(
           "live-danmu-shield-rule-enable",
           async () => {
-            if (!DouYinRouter.isLive()) return;
+            if (!DouYinRouter.isLiveRoom()) return;
             return DouYinHook.hookLiveMessageDecoder();
           },
           void 0,
@@ -4861,7 +4029,7 @@
         Panel.execMenuOnce(
           "live-waitToRemovePauseDialog",
           () => {
-            if (!DouYinRouter.isLive()) return;
+            if (!DouYinRouter.isLiveRoom()) return;
             return this.waitToRemovePauseDialog();
           },
           void 0,
@@ -4870,7 +4038,7 @@
         Panel.execMenuOnce(
           "live-chooseQuality",
           (option) => {
-            if (option.value === "auto" || !DouYinRouter.isLive()) return;
+            if (option.value === "auto" || !DouYinRouter.isLiveRoom()) return;
             return this.chooseQuality(option.value);
           },
           false,
@@ -4879,7 +4047,7 @@
         Panel.execMenuOnce(
           "live-autoEnterElementFullScreen",
           () => {
-            if (!DouYinRouter.isLive()) return;
+            if (!DouYinRouter.isLiveRoom()) return;
             return this.autoEnterElementFullScreen();
           },
           false,
@@ -4888,7 +4056,7 @@
         Panel.execMenuOnce(
           "dy-live-showLiveRoomAudienceCount",
           () => {
-            if (!DouYinRouter.isLive()) return;
+            if (!DouYinRouter.isLiveRoom()) return;
             return this.showRoomUserCount();
           },
           void 0,
@@ -5130,22 +4298,37 @@
       };
       const getAudienceEl = () => document.querySelector('#chatroom [data-e2e="live-room-audience"]');
       let missCount = 0;
+      let cachedStore = null;
+      let cachedAudience = null;
+      let lastFindAt = 0;
       const timer = setInterval(() => {
         if (document.hidden) return;
         const $audience = getAudienceEl();
-        const store = $audience == null ? null : findLiveStore();
-        if ($audience == null || store == null) {
+        if ($audience == null) {
+          cachedStore = null;
+          cachedAudience = null;
           missCount++;
-          if (missCount === 20) log.error("未找到直播间观众人数节点或 store，显示在线观众人数失败");
+          if (missCount === 10) log.error("未找到直播间观众人数节点，显示在线观众人数失败");
           return;
         }
         missCount = 0;
-        const displayValue = store.roomStore?.roomInfo?.room?.room_view_stats?.display_value;
+        if (/^\d+$/.test(DOMUtils.text($audience).trim())) return;
+        if (cachedStore == null || cachedAudience !== $audience || Date.now() - lastFindAt > 3e4) {
+          cachedStore = findLiveStore();
+          cachedAudience = $audience;
+          lastFindAt = Date.now();
+        }
+        if (cachedStore == null) {
+          missCount++;
+          if (missCount === 10) log.error("未找到直播间 store，显示在线观众人数失败");
+          return;
+        }
+        const displayValue = cachedStore.roomStore?.roomInfo?.room?.room_view_stats?.display_value;
         if (typeof displayValue !== "number") return;
         const text = DOMUtils.text($audience).trim();
         const newText = String(displayValue);
         if (text !== newText) DOMUtils.text($audience, newText);
-      }, 500);
+      }, 1e3);
       return [
         () => {
           clearInterval(timer);
@@ -5159,6 +4342,142 @@
       if (this.$inited) return;
       this.$inited = true;
       addStyle(block_default);
+    },
+  };
+  var WAIT_TIMEOUT = 1e4;
+  var WAIT_INTERVAL = 250;
+  function getWaitTarget(target) {
+    if (typeof target === "string") return selector(target) ?? null;
+    if (typeof target === "function") return target() ?? null;
+    return target ?? null;
+  }
+  var waitReactPropsToSet = async (target, reactPropNameOrNameList, checkOption) => {
+    const optionList = Array.isArray(checkOption) ? checkOption : [checkOption];
+    const propNameList = Array.isArray(reactPropNameOrNameList) ? reactPropNameOrNameList : [reactPropNameOrNameList];
+    if (typeof target === "string") {
+      if ((await waitNode(target, WAIT_TIMEOUT)) == null) {
+        optionList.forEach((option) => {
+          option.failWait?.(true);
+        });
+        return;
+      }
+    }
+    const checkTarget = (option) => {
+      const $el = getWaitTarget(target);
+      if ($el == null)
+        return {
+          status: false,
+          isTimeout: true,
+          inst: void 0,
+          $el: void 0,
+        };
+      const reactInst = getReactInstance($el);
+      if (Object.keys(reactInst).length === 0)
+        return {
+          status: false,
+          isTimeout: false,
+          inst: void 0,
+          $el,
+        };
+      const matchedPropName = propNameList.find((propName) => {
+        const reactPropInst = reactInst[propName];
+        if (reactPropInst == null) return false;
+        try {
+          return option.check(reactPropInst, $el);
+        } catch {
+          return false;
+        }
+      });
+      if (matchedPropName == null)
+        return {
+          status: false,
+          isTimeout: false,
+          inst: void 0,
+          $el,
+        };
+      return {
+        status: true,
+        isTimeout: false,
+        inst: reactInst[matchedPropName],
+        $el,
+      };
+    };
+    for (const option of optionList) {
+      if (option.msg) log.info(option.msg);
+      await waitPropertyByInterval(
+        () => getWaitTarget(target),
+        () => checkTarget(option).status,
+        WAIT_INTERVAL,
+        WAIT_TIMEOUT
+      );
+      const result = checkTarget(option);
+      if (result.status) option.set(result.inst, result.$el);
+      else option.failWait?.(result.isTimeout);
+    }
+  };
+  var ReactUtils = { waitReactPropsToSet };
+  var DouYinUser = {
+    $inited: false,
+    init() {
+      if (!this.$inited) {
+        this.$inited = true;
+        addStyle(block_default);
+      }
+      DOMUtils.onReady(() => {
+        Panel.execMenuOnce(
+          "dy-user-addShowUserUID",
+          () => {
+            return this.addShowUserUID();
+          },
+          void 0,
+          true
+        );
+      });
+    },
+    addShowUserUID() {
+      const nodeClassName = "gm-user-uid";
+      ReactUtils.waitReactPropsToSet(`[data-e2e="user-detail"] [data-e2e="user-info"]`, "reactFiber", {
+        msg: "显示UID",
+        check(reactInstance) {
+          return typeof reactInstance?.return?.memoizedProps?.userInfo?.uid === "string";
+        },
+        set(reactInstance, $target) {
+          const uid = reactInstance?.return?.memoizedProps?.userInfo?.uid;
+          $target.querySelectorAll(`.${nodeClassName}`).forEach(($node) => {
+            remove($node);
+          });
+          const $userUID = DOMUtils.createElement(
+            "p",
+            {
+              className: nodeClassName,
+              innerHTML: `
+							<span>UID：${uid}</span>
+						`,
+            },
+            {
+              style:
+                "color: var(--color-text-t3);margin-right: 20px;font-size: 12px;line-height: 20px;cursor: pointer;",
+            }
+          );
+          DOMUtils.on($userUID, "click", (event) => {
+            DOMUtils.preventEvent(event);
+            utils.copy(uid);
+            toast.success("复制成功");
+          });
+          $target.appendChild($userUID);
+        },
+        failWait(isTimeout) {
+          if (isTimeout) return;
+          log.error("显示UID：未能从用户资料卡取到 uid");
+        },
+      });
+      return [
+        () => {
+          document.querySelectorAll(`.${nodeClassName}`).forEach(($node) => {
+            remove($node);
+          });
+        },
+      ];
     },
   };
   var DouYinVideo = {
@@ -5254,6 +4573,11 @@
     },
     onClickUserLink(event, $link) {
       if (!$link || !($link instanceof HTMLAnchorElement)) return;
+      if (
+        event instanceof MouseEvent &&
+        (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      )
+        return;
       if (this.$passClickLink === $link) return;
       if (!$link.closest('[data-e2e="comment-item"]')) return;
       if (!($link.textContent || "").trim()) return;
@@ -5489,7 +4813,9 @@
       $item.setAttribute(this.itemAttribute, this.getTargetKey(target));
       $item.addEventListener(
         "click",
-        () => {
+        (event) => {
+          event.preventDefault();
+          event.stopPropagation();
           this.closeNativeMenu();
           this.blockTarget(target);
         },
@@ -5573,6 +4899,634 @@
         );
     },
   };
+  function parseDuration(duration) {
+    const zeroPadding = function (num) {
+      if (num < 10) return `0${num}`;
+      else return num;
+    };
+    if (duration < 60) return `0:${zeroPadding(duration)}`;
+    else if (duration < 3600) return `${Math.floor(duration / 60)}:${zeroPadding(duration % 60)}`;
+    else {
+      const hours = Math.floor(duration / 3600);
+      const minutes = Math.floor(duration / 60) % 60;
+      const seconds = duration % 60;
+      return `${hours}:${zeroPadding(minutes)}:${zeroPadding(seconds)}`;
+    }
+  }
+  var DouYinVideoPlayer = {
+    init() {
+      DOMUtils.onReady(() => {
+        Panel.exec(
+          "dy-video-chooseVideoDefinition",
+          () => {
+            return this.chooseQuality(Panel.getValue("dy-video-chooseVideoDefinition"));
+          },
+          () =>
+            DouYinRouter.isIndex() &&
+            !DouYinRouter.isJingxuan() &&
+            Panel.getValue("dy-video-chooseVideoDefinition") !== -999,
+          true
+        ).then((result) => {
+          if (result)
+            Panel.addUrlChangeWithExecMenuOnceListener("dy-video-chooseVideoDefinition", () => {
+              return result.reload();
+            });
+        });
+        Panel.execMenuOnce(
+          "dy-video-waitToRemovePauseDialog",
+          () => {
+            if (!DouYinRouter.isIndex() || DouYinRouter.isJingxuan()) return;
+            return this.waitToRemovePauseDialog();
+          },
+          void 0,
+          true
+        );
+        Panel.execMenuOnce(
+          "dy-video-commentTimeJump",
+          () => {
+            if (!DouYinRouter.isIndex() || DouYinRouter.isJingxuan()) return;
+            return this.commentTimeJump();
+          },
+          void 0,
+          true
+        );
+        Panel.execMenuOnce(
+          "dy-video-showLikeCommentCollectShareCount",
+          () => {
+            if (!DouYinRouter.isIndex() || DouYinRouter.isJingxuan()) return;
+            return this.showCompleteLikeCommentCollectShareCount();
+          },
+          void 0,
+          true
+        );
+      });
+    },
+    waitToRemovePauseDialog() {
+      const notifiedSet = new WeakSet();
+      const closedSet = new WeakSet();
+      const checkDialogToClose = ($ele, from) => {
+        if (isScriptNode($ele)) return;
+        const eleText = DOMUtils.text($ele);
+        if (!eleText.includes("长时间无操作") || !eleText.includes("暂停播放")) return;
+        if (closedSet.has($ele)) return;
+        if (!notifiedSet.has($ele)) {
+          notifiedSet.add($ele);
+          toast.info(`检测${from}：出现【长时间无操作，已暂停播放】弹窗`);
+        }
+        let closeDialogFn = null;
+        const $rect = utils.getReactInstance($ele);
+        if (typeof $rect.reactContainer === "object" && $rect.reactContainer != null)
+          closeDialogFn =
+            utils.queryProperty($rect.reactContainer, (obj) => {
+              if (typeof obj?.["onClose"] === "function")
+                return {
+                  isFind: true,
+                  data: obj["onClose"],
+                };
+              else if (typeof obj?.["memoizedProps"]?.["onClose"] === "function")
+                return {
+                  isFind: true,
+                  data: obj["memoizedProps"]["onClose"],
+                };
+              else
+                return {
+                  isFind: false,
+                  data: obj?.["child"],
+                };
+            }) ?? $rect?.reactContainer?.memoizedState?.element?.props?.children?.props?.onClose;
+        if (typeof closeDialogFn !== "function" && typeof $rect.reactProps === "object" && $rect.reactProps != null)
+          closeDialogFn = utils.queryProperty($rect.reactProps, (obj) => {
+            if (typeof obj?.["props"]?.["onClose"] === "function")
+              return {
+                isFind: true,
+                data: obj["props"]["onClose"],
+              };
+            else {
+              const children = obj?.["props"]?.["children"] ?? obj?.["children"];
+              return {
+                isFind: false,
+                data: Array.isArray(children) ? children[0] : children,
+              };
+            }
+          });
+        if (typeof closeDialogFn !== "function" && typeof $rect.reactFiber === "object" && $rect.reactFiber != null)
+          closeDialogFn = utils.queryProperty($rect.reactFiber, (obj) => {
+            if (typeof obj?.["onClose"] === "function")
+              return {
+                isFind: true,
+                data: obj["onClose"],
+              };
+            else if (typeof obj?.["memoizedProps"]?.["onClose"] === "function")
+              return {
+                isFind: true,
+                data: obj["memoizedProps"]["onClose"],
+              };
+            else
+              return {
+                isFind: false,
+                data: obj?.["return"],
+              };
+          });
+        if (typeof closeDialogFn === "function") {
+          closedSet.add($ele);
+          closeDialogFn();
+          toast.success(`检测${from}：调用函数关闭【长时间无操作，已暂停播放】弹窗`);
+        }
+      };
+      const waitToRemovePauseDialog = getDynamicValue("dy-video-waitToRemovePauseDialog");
+      const lockFn = new utils.LockFunction(() => {
+        if (!waitToRemovePauseDialog.value) return;
+        $$(`.basePlayerContainer xg-bar.xg-right-bar + div`).forEach(($el) => {
+          checkDialogToClose($el, "1");
+        });
+        $$(`.basePlayerContainer div:has(>div):contains("长时间无操作")`).forEach(($el) => {
+          checkDialogToClose($el, "2");
+        });
+        $$(`.semi-portal > div:contains("长时间无操作")`).forEach(($el) => {
+          checkDialogToClose($el, "3");
+        });
+        $$(`body > div:not([id="root"]):not(:empty):contains("长时间无操作")`).forEach(($el) => {
+          checkDialogToClose($el, "4");
+        });
+      }, 400);
+      const observer = utils.mutationObserverBySelector(
+        [".basePlayerContainer", "#slidelist", ".semi-portal", "body > div[elementtiming='element-timing']"],
+        {
+          config: {
+            subtree: true,
+            childList: true,
+          },
+          immediate: true,
+          callback: () => {
+            lockFn.run();
+          },
+        }
+      );
+      return [
+        () => {
+          observer?.disconnect();
+        },
+        waitToRemovePauseDialog.destroy,
+      ];
+    },
+    commentTimeJump() {
+      const transformTime = (time) => {
+        const timeArr = time.split(":");
+        if (timeArr.length !== 2 && timeArr.length !== 3) return;
+        const second = parseInt(timeArr[timeArr.length - 1]);
+        const minute = parseInt(timeArr[timeArr.length - 2]);
+        return (timeArr.length === 3 ? parseInt(timeArr[0]) : 0) * 60 * 60 + minute * 60 + second;
+      };
+      const timeRegExpSource = "\\d{1,2}:[0-5][0-9]:[0-5][0-9]|[0-5]?[0-9]:[0-5][0-9]";
+      const timeRegExpSearch = new RegExp(timeRegExpSource);
+      const timeRegExpGlobal = new RegExp(timeRegExpSource, "g");
+      const processedTextMap = new WeakMap();
+      const buildTimeFragment = (text) => {
+        const fragment = document.createDocumentFragment();
+        let lastIndex = 0;
+        let hasMatch = false;
+        timeRegExpGlobal.lastIndex = 0;
+        let match;
+        while ((match = timeRegExpGlobal.exec(text)) != null) {
+          const timestamp = transformTime(match[0]);
+          if (timestamp == null) continue;
+          hasMatch = true;
+          if (match.index > lastIndex) fragment.append(document.createTextNode(text.slice(lastIndex, match.index)));
+          const $time = document.createElement("span");
+          $time.className = "dy-comment-time";
+          $time.setAttribute("data-time", String(timestamp));
+          $time.textContent = match[0];
+          fragment.append($time);
+          lastIndex = match.index + match[0].length;
+        }
+        if (!hasMatch) return null;
+        if (lastIndex < text.length) fragment.append(document.createTextNode(text.slice(lastIndex)));
+        return fragment;
+      };
+      const processCommentElement = ($comment) => {
+        const commentText = $comment.textContent || "";
+        if (processedTextMap.get($comment) === commentText) return;
+        $comment.querySelectorAll(".dy-comment-time").forEach(($time) => {
+          $time.replaceWith(document.createTextNode($time.textContent || ""));
+        });
+        const walker = document.createTreeWalker($comment, NodeFilter.SHOW_TEXT, {
+          acceptNode: (node) => {
+            const text = node.textContent || "";
+            if (!timeRegExpSearch.test(text)) return NodeFilter.FILTER_REJECT;
+            if (node.parentElement?.closest("[data-click-from='title']")) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          },
+        });
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) textNodes.push(node);
+        textNodes.forEach((textNode) => {
+          const fragment = buildTimeFragment(textNode.textContent || "");
+          if (fragment != null) textNode.replaceWith(fragment);
+        });
+        processedTextMap.set($comment, $comment.textContent || commentText);
+      };
+      const handleTimeClick = (event, $click) => {
+        if (!$click) return;
+        DOMUtils.preventEvent(event);
+        const timeStr = $click.getAttribute("data-time") || "0";
+        const jumpTimeDuration = parseInt(timeStr);
+        if (!isNaN(jumpTimeDuration) && jumpTimeDuration >= 0) {
+          let $video = null;
+          if (DouYinRouter.isVideo()) {
+            const $videoContainer = $click.closest('[data-e2e="video-detail"]');
+            if (!$videoContainer) {
+              toast.error("未找到视频容器");
+              return;
+            }
+            $video =
+              $videoContainer.querySelector('[data-e2e="player-container"] video') ??
+              $videoContainer.querySelector("video");
+          } else {
+            const $videoContainer = $click.closest(".sliderVideo") || $click.closest('[data-e2e="feed-active-video"]');
+            if (!$videoContainer) {
+              toast.error("未找到视频容器");
+              return;
+            }
+            $video = $videoContainer.querySelector("video");
+          }
+          if (!$video) {
+            toast.error("未找到视频元素");
+            return;
+          }
+          const jumpTimeDurationStr = parseDuration(jumpTimeDuration);
+          if (jumpTimeDuration > $video.duration) {
+            toast.error(`该跳转时间超出视频最大播放时长: ${timeStr} => ${jumpTimeDurationStr}`);
+            return;
+          }
+          $video.currentTime = jumpTimeDuration;
+        }
+      };
+      const listener = DOMUtils.on(document, "click", ".dy-comment-time", handleTimeClick, {
+        capture: true,
+        overrideTarget: false,
+      });
+      const lockFn = new utils.LockFunction(() => {
+        if (DouYinRouter.isLive()) return;
+        $$('[data-e2e="comment-item"]').forEach(($commentItem) => {
+          processCommentElement($commentItem);
+        });
+      }, 400);
+      const observer = utils.mutationObserverBySelector(['[data-e2e="comment-list"]'], {
+        config: {
+          subtree: true,
+          childList: true,
+        },
+        immediate: true,
+        callback: () => {
+          lockFn.run();
+        },
+      });
+      const timer = setInterval(() => {
+        if (document.hidden) return;
+        lockFn.run();
+      }, 1e3);
+      return [
+        addStyle(`
+        .dy-comment-time{
+          cursor: pointer;
+          color: #48a4ff !important;
+          text-decoration: none;
+          margin-right: .2em;
+        }
+      `),
+        () => {
+          clearInterval(timer);
+          listener.off();
+          observer?.disconnect();
+          $$('[data-e2e="comment-item"] .dy-comment-time').forEach(($time) => {
+            $time.replaceWith(document.createTextNode($time.textContent || ""));
+          });
+        },
+      ];
+    },
+    showCompleteLikeCommentCollectShareCount() {
+      const failedContainers = new WeakSet();
+      const setTextIfChanged = ($el, value) => {
+        if ($el == null || value == null) return false;
+        const text = String(value);
+        if (DOMUtils.text($el) !== text) DOMUtils.text($el, text);
+        return true;
+      };
+      const lockFn = new utils.LockFunction(() => {
+        [...$$(".basePlayerContainer")].forEach(($basePlayerContainer) => {
+          const basePlayerContainerReactFiber = utils.getReactInstance($basePlayerContainer)?.reactFiber;
+          if (!basePlayerContainerReactFiber) {
+            if (!failedContainers.has($basePlayerContainer)) {
+              failedContainers.add($basePlayerContainer);
+              log.error("获取rectFiber属性失败", {
+                $basePlayerContainer,
+                basePlayerContainerReactFiber,
+              });
+            }
+            return;
+          }
+          const awemeInfo = utils.queryProperty(basePlayerContainerReactFiber, (target) => {
+            if (typeof target.memoizedProps === "object" && target.memoizedProps != null) {
+              if (typeof target.memoizedProps.awemeInfo === "object" && target.memoizedProps.awemeInfo != null)
+                return {
+                  isFind: true,
+                  data: target.memoizedProps.awemeInfo,
+                };
+              else if (typeof target.return === "object" && target.return != null)
+                return {
+                  isFind: false,
+                  data: target.return,
+                };
+              else
+                return {
+                  isFind: false,
+                  data: null,
+                };
+            } else
+              return {
+                isFind: false,
+                data: null,
+              };
+          });
+          if (!awemeInfo) {
+            if (!failedContainers.has($basePlayerContainer)) {
+              failedContainers.add($basePlayerContainer);
+              log.error("获取awemeInfo属性失败", {
+                $basePlayerContainer,
+                basePlayerContainerReactFiber,
+              });
+            }
+            return;
+          }
+          const stats = awemeInfo.stats;
+          if (!stats) {
+            if (!failedContainers.has($basePlayerContainer)) {
+              failedContainers.add($basePlayerContainer);
+              log.error("获取stats属性失败", {
+                $basePlayerContainer,
+                awemeInfo,
+              });
+            }
+            return;
+          }
+          let $digg, $comment, $collect, $share;
+          if (DouYinRouter.isVideo()) {
+            $digg = $(
+              '[data-e2e="detail-video-info"] div:has(>[data-e2e="video-share-icon-container"]) > div:nth-child(1) > span:not(:has(>*))'
+            );
+            $comment = $(
+              '[data-e2e="detail-video-info"] div:has(>[data-e2e="video-share-icon-container"]) > div:nth-child(2) > span:not(:has(>*))'
+            );
+            $collect = $(
+              '[data-e2e="detail-video-info"] div:has(>[data-e2e="video-share-icon-container"]) > div:nth-child(3) > span:not(:has(>*))'
+            );
+            $share = $(
+              '[data-e2e="detail-video-info"] div:has(>[data-e2e="video-share-icon-container"]) > div:nth-child(4) > span:not(:has(>*))'
+            );
+          } else {
+            $digg = $basePlayerContainer.querySelector('[data-e2e="video-player-digg"] > div:last-child:not(:has(>*))');
+            $comment = $basePlayerContainer.querySelector(
+              '[data-e2e="feed-comment-icon"] > div:last-child:not(:has(>*))'
+            );
+            $collect = $basePlayerContainer.querySelector(
+              '[data-e2e="video-player-collect"] > div:last-child:not(:has(>*))'
+            );
+            $share = $basePlayerContainer.querySelector(
+              '[data-e2e="video-player-share"] > div:last-child:not(:has(>*))'
+            );
+          }
+          let hasApplied = false;
+          if (setTextIfChanged($digg, stats.diggCount)) hasApplied = true;
+          if (setTextIfChanged($comment, stats.commentCount)) hasApplied = true;
+          if (setTextIfChanged($collect, stats.collectCount)) hasApplied = true;
+          if (setTextIfChanged($share, stats.shareCount)) hasApplied = true;
+          if (!hasApplied) {
+            if (!failedContainers.has($basePlayerContainer)) {
+              failedContainers.add($basePlayerContainer);
+              log.error("未找到点赞/评论/收藏/分享数量元素", { $basePlayerContainer });
+            }
+            return;
+          }
+          failedContainers.delete($basePlayerContainer);
+          $basePlayerContainer.setAttribute("data-show-full-count", "true");
+        });
+      }, 400);
+      const refreshTimer = setInterval(() => {
+        if (document.hidden) return;
+        lockFn.run();
+      }, 2e3);
+      const observer = utils.mutationObserverBySelector(["#slidelist", '[data-e2e="video-detail"]'], {
+        config: {
+          subtree: true,
+          childList: true,
+        },
+        immediate: true,
+        callback: () => {
+          lockFn.run();
+        },
+      });
+      return () => {
+        clearInterval(refreshTimer);
+        observer?.disconnect();
+        $$(".basePlayerContainer[data-show-full-count]").forEach(($basePlayerContainer) => {
+          $basePlayerContainer.removeAttribute("data-show-full-count");
+        });
+      };
+    },
+    chooseQuality(mode = 0) {
+      log.info("选择视频清晰度: " + mode);
+      const maxHeight = {
+        [-2]: 2160,
+        [-1]: 1440,
+        0: 0,
+        1: 1080,
+        2: 720,
+        3: 540,
+        4: 360,
+      }[mode];
+      if (maxHeight == null) return;
+      const MENU_SELECTOR = "xg-icon.xgplayer-playclarity-setting, dy-icon.douyin-player-playclarity-setting";
+      const OPTION_SELECTOR = ".gear .virtual > .item";
+      const PLAYING_SWITCH_KEY = "dy-video-chooseVideoDefinition-playing-switch";
+      const getPlayer = ($menu) => $menu.closest(".xgplayer, .douyin-player, .basePlayerContainer");
+      const namedHeights = new Map([
+        ["2K", 1440],
+        ["4K", 2160],
+        ["8K", 4320],
+        ["高清", 1080],
+        ["清晰", 720],
+        ["流畅", 540],
+        ["极速", 360],
+        ["智能", 0],
+        ["自动", 0],
+      ]);
+      const getHeight = (label) => {
+        const pixels = /(\d{3,4})\s*P\b/i.exec(label);
+        if (pixels) return Number(pixels[1]);
+        const kilo = /\b([248])\s*K\b/i.exec(label);
+        return namedHeights.get(kilo ? `${kilo[1]}K` : label.trim()) ?? -1;
+      };
+      const isAvailable = ($item) =>
+        !$item.matches('[disabled], [aria-disabled="true"], .disabled') &&
+        !$item.querySelector('.login, .loginV2, [aria-disabled="true"]') &&
+        !/登录|会员专享|付费/.test($item.textContent || "");
+      const isVisible = ($el) => {
+        const rect = $el.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return false;
+        const style = getComputedStyle($el);
+        return style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity || "1") > 0;
+      };
+      const getActiveMenu = () => {
+        const isInViewport = ($player) => {
+          const rect = $player.getBoundingClientRect();
+          return (
+            rect.width > 0 &&
+            rect.height > 0 &&
+            rect.bottom > 0 &&
+            rect.top < window.innerHeight &&
+            rect.right > 0 &&
+            rect.left < window.innerWidth
+          );
+        };
+        const $menuList = $$(MENU_SELECTOR).filter(($menu) => {
+          const $player = getPlayer($menu);
+          if ($player == null || $player.closest('[data-e2e="feed-live"]')) return false;
+          return isVisible($player) && isInViewport($player);
+        });
+        if ($menuList.length === 0) return null;
+        const $activeMenu = $menuList.find(($menu) => $menu.closest('[data-e2e="feed-active-video"]'));
+        if ($activeMenu != null) return $activeMenu;
+        const $detailMenu = $menuList.find(($menu) => $menu.closest('[data-e2e="video-detail"]'));
+        if ($detailMenu != null) return $detailMenu;
+        for (const $menu of $menuList) {
+          const $video = getPlayer($menu)?.querySelector("video");
+          if ($video != null && !$video.paused) return $menu;
+        }
+        return $menuList[0] ?? null;
+      };
+      const stateMap = new WeakMap();
+      const getState = ($menu) => {
+        const $slide = $menu.closest(
+          '[data-e2e="feed-active-video"], [data-e2e="feed-video"], [data-e2e="video-detail"]'
+        );
+        const videoKey = String($slide?.className || "").match(/video_\d+/)?.[0];
+        const key = [
+          Array.from($menu.classList).find((name) => name.includes("playclarity-setting-unique-")),
+          $menu.closest("[data-e2e-vid]")?.getAttribute("data-e2e-vid"),
+          videoKey,
+          location.href,
+        ]
+          .filter((item) => item != null && item !== "")
+          .join("|");
+        let state = stateMap.get($menu);
+        if (state == null || state.key !== key) {
+          state = {
+            key,
+            manual: false,
+            target: "",
+            attempts: 0,
+            retryAt: 0,
+          };
+          stateMap.set($menu, state);
+        }
+        return state;
+      };
+      const tryApplyMenu = ($menu, allowPlaying) => {
+        const state = getState($menu);
+        if (state.manual) return;
+        const $best = $$(OPTION_SELECTOR, $menu)
+          .filter(isAvailable)
+          .map(($item) => ({
+            $item,
+            height: getHeight(($item.textContent || "").trim()),
+            hdr: /HDR/i.test($item.textContent || ""),
+          }))
+          .filter(({ height }) => height >= 0 && height <= maxHeight)
+          .sort((a, b) => b.height - a.height || Number(a.hdr) - Number(b.hdr))[0];
+        if ($best == null) return;
+        if ($best.$item.classList.contains("selected")) return;
+        const $video = getPlayer($menu)?.querySelector("video");
+        if (!allowPlaying && $video != null && !$video.paused && !Panel.getValue(PLAYING_SWITCH_KEY)) return;
+        const label = ($best.$item.textContent || "").trim();
+        if (state.target !== label) {
+          state.target = label;
+          state.attempts = 0;
+          state.retryAt = 0;
+        }
+        if (state.attempts >= 3 || performance.now() < state.retryAt) return;
+        state.attempts++;
+        state.retryAt = performance.now() + 2500;
+        $best.$item.click();
+        log.success("设置视频清晰度: " + label);
+      };
+      const apply = () => {
+        if (document.hidden) return;
+        const $menu = getActiveMenu();
+        if ($menu != null) tryApplyMenu($menu, false);
+      };
+      const applyPreloaded = () => {
+        if (document.hidden) return;
+        const $activeMenu = getActiveMenu();
+        $$(MENU_SELECTOR).forEach(($menu) => {
+          if ($menu === $activeMenu || $menu.closest('[data-e2e="feed-live"]')) return;
+          if ($menu.closest('[data-e2e="feed-video"], [data-e2e="feed-active-video"]') == null) return;
+          const $player = getPlayer($menu);
+          const rect = $player?.getBoundingClientRect();
+          if ($player == null || rect == null || rect.height <= 0 || rect.top < 0) return;
+          const $video = $player.querySelector("video");
+          if ($video == null || !$video.paused) return;
+          tryApplyMenu($menu, true);
+        });
+      };
+      const applyAll = () => {
+        apply();
+        applyPreloaded();
+      };
+      const manualListener = DOMUtils.on(
+        document,
+        "click",
+        OPTION_SELECTOR,
+        (event, $item) => {
+          if (!event.isTrusted || $item == null) return;
+          const $menu = $item.closest(MENU_SELECTOR);
+          if ($menu == null || !isAvailable($item)) return;
+          getState($menu).manual = true;
+        },
+        {
+          capture: true,
+          overrideTarget: false,
+        }
+      );
+      const playingListener = DOMUtils.on(document, "playing", applyAll, { capture: true });
+      const loadedMetadataListener = DOMUtils.on(document, "loadedmetadata", applyAll, { capture: true });
+      const canPlayListener = DOMUtils.on(document, "canplay", applyAll, { capture: true });
+      const pauseListener = DOMUtils.on(document, "pause", applyAll, { capture: true });
+      const endedListener = DOMUtils.on(document, "ended", applyAll, { capture: true });
+      const visibilityListener = DOMUtils.on(document, "visibilitychange", applyAll);
+      const menuObserver = utils.mutationObserverBySelector([MENU_SELECTOR], {
+        config: {
+          childList: true,
+          subtree: true,
+        },
+        immediate: true,
+        callback: () => applyAll(),
+      });
+      applyAll();
+      const timer = window.setInterval(applyAll, 1e3);
+      return [
+        manualListener.off,
+        playingListener.off,
+        loadedMetadataListener.off,
+        canPlayListener.off,
+        pauseListener.off,
+        endedListener.off,
+        visibilityListener.off,
+        () => menuObserver?.disconnect(),
+        () => window.clearInterval(timer),
+      ];
+    },
+  };
   var DouYin = {
     init() {
       if (!(DouYinRouter.isIndex() || DouYinRouter.isLive()) || DouYinRouter.isLiveUCenter()) {
@@ -5611,7 +5565,6 @@
         else if (DouYinRouter.isNote()) DouYinNote.init();
         else log.warn("子router: " + window.location.href);
       }
-      DouYinFeatureCheck.init();
     },
     removeAds() {
       cookieManager.update(
@@ -5634,11 +5587,24 @@
       return [addStyle(block_default)];
     },
     listenRouterChange() {
+      const getUrlKey = () => {
+        const url = new URL(window.location.href);
+        const search = [...url.searchParams.entries()]
+          .filter(([key]) => key !== "from_nav")
+          .sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]))
+          .map(([key, value]) => `${key}=${value}`)
+          .join("&");
+        return url.pathname + (search ? `?${search}` : "");
+      };
       let url = window.location.href;
+      let urlKey = getUrlKey();
       const callback = () => {
+        const currentKey = getUrlKey();
+        if (currentKey === urlKey) return;
         const beforeUrl = url;
         const currentUrl = window.location.href;
         url = currentUrl;
+        urlKey = currentKey;
         DouYinRouterChangeData.beforeURL = beforeUrl;
         DouYinRouterChangeData.currentURL = currentUrl;
         log.success(`Router Change Before: ` + beforeUrl);
@@ -5649,7 +5615,51 @@
         });
         this.init();
       };
-      return [DOMUtils.on(window, "wb_url_change", callback).off];
+      const wbListener = DOMUtils.on(window, "wb_url_change", callback);
+      const popListener = DOMUtils.on(window, "popstate", callback);
+      const hashListener = DOMUtils.on(window, "hashchange", callback);
+      const win = _unsafeWindow;
+      const originPushState = win.history?.pushState;
+      const originReplaceState = win.history?.replaceState;
+      let pushWrapper = null;
+      let replaceWrapper = null;
+      try {
+        if (typeof originPushState !== "function" || typeof originReplaceState !== "function")
+          throw new Error("history.pushState/replaceState 不可用");
+        pushWrapper = function (...args) {
+          const result = Reflect.apply(originPushState, this, args);
+          setTimeout(callback, 0);
+          return result;
+        };
+        replaceWrapper = function (...args) {
+          const result = Reflect.apply(originReplaceState, this, args);
+          setTimeout(callback, 0);
+          return result;
+        };
+        win.history.pushState = pushWrapper;
+        win.history.replaceState = replaceWrapper;
+      } catch (error) {
+        if (pushWrapper != null) win.history.pushState = originPushState;
+        if (replaceWrapper != null) win.history.replaceState = originReplaceState;
+        pushWrapper = null;
+        replaceWrapper = null;
+        log.warn("监听 history 变化失败，使用轮询兜底", error);
+      }
+      const timer = setInterval(() => {
+        if (document.hidden) return;
+        callback();
+      }, 1e3);
+      return [
+        wbListener.off,
+        popListener.off,
+        hashListener.off,
+        () => clearInterval(timer),
+        () => {
+          if (pushWrapper != null && win.history.pushState === pushWrapper) win.history.pushState = originPushState;
+          if (replaceWrapper != null && win.history.replaceState === replaceWrapper)
+            win.history.replaceState = originReplaceState;
+        },
+      ];
     },
     navSearchClickToNewTab() {
       const listener_1 = DOMUtils.on(
@@ -5691,7 +5701,8 @@
             }
             url = DouYinUrlHandler.getSearchUrl(searchText);
           }
-          window.open(url, "_blank");
+          if (!url) return;
+          window.open(url, "_blank", "noopener");
           return false;
         },
         {
@@ -5708,8 +5719,8 @@
           const $click = evt.composedPath()[0];
           const $icon = $click.closest(".icon[data-text]");
           if ($icon && $selector.contains($icon)) return;
-          const $closeSVG = $click.closest("svg");
-          if ($closeSVG && $selector.contains($closeSVG)) return;
+          const $closeIcon = $click.closest('svg, [class*="close"], [aria-label*="关闭"], [data-e2e*="close"]');
+          if ($closeIcon && $selector.contains($closeIcon)) return;
           DOMUtils.preventEvent(evt);
           const searchText = $selector.getAttribute("data-text");
           if (!searchText) {
@@ -5718,7 +5729,7 @@
             return;
           }
           const url = DouYinUrlHandler.getSearchUrl(searchText);
-          window.open(url, "_blank");
+          window.open(url, "_blank", "noopener");
           return false;
         },
         {
@@ -5921,32 +5932,6 @@
           }),
         ],
       },
-      {
-        type: "container",
-        text: "功能自检",
-        views: [
-          UISwitch(
-            "页面加载后自动自检",
-            "dy-common-feature-check",
-            true,
-            void 0,
-            "页面加载完成后检查当前页面已加载的功能是否真正生效，未生效时通知并尝试重新生效"
-          ),
-          UIOwn(($li) => {
-            $li.innerHTML = `
-            <div class="dyl-panel-item-text">
-              <p class="dyl-panel-item-text-main">立即检查</p>
-              <p class="dyl-panel-item-text-desc">检查当前页面已加载的功能是否生效，未生效时尝试重新生效</p>
-            </div>
-            <button type="button" class="dyl-panel-button">开始检查</button>
-          `;
-            $li.querySelector("button")?.addEventListener("click", () => {
-              DouYinFeatureCheck.runNow();
-            });
-            return $li;
-          }),
-        ],
-      },
     ],
   };
   function UISelect(
@@ -6136,7 +6121,14 @@
               },
             ],
             void 0,
-            "优先使用所选清晰度。当前视频不支持时选择可用的较低档位，均不可用时使用智能。"
+            "优先使用所选清晰度。当前视频不支持时选择可用的较低档位，均不可用时使用智能。播放中默认不切换，避免视频中断。"
+          ),
+          UISwitch(
+            "播放中允许切换清晰度（会短暂中断）",
+            "dy-video-chooseVideoDefinition-playing-switch",
+            false,
+            void 0,
+            "关闭时只在视频未开始播放、暂停或切换下一个视频时应用清晰度"
           ),
           UISwitch(
             "监听并关闭【长时间无操作，已暂停播放】弹窗",
@@ -6145,7 +6137,6 @@
             void 0,
             "自动监听并检测弹窗"
           ),
-          UISwitch("解除视频文案复制限制", "dy-video-allowSelectTitleText"),
           UISwitch("评论区时间可跳转", "dy-video-commentTimeJump"),
           UISwitch("显示点赞、评论、收藏、分享的具体数量", "dy-video-showLikeCommentCollectShareCount"),
         ],

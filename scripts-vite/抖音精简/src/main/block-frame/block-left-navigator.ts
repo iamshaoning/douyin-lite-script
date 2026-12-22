@@ -18,50 +18,25 @@ export const BlockLeftNavigator = {
         return Panel.getValue<boolean>(mainKey);
       }
     );
-    Panel.execMenuOnce("shieldLeftNavigator-tab-home", () => {
-      return this.block_tab_home();
-    });
-    Panel.execMenuOnce("shieldLeftNavigator-tab-recommend", () => {
-      return this.block_tab_recommend();
-    });
-    Panel.execMenuOnce("shieldLeftNavigator-tab-follow", () => {
-      return this.block_tab_follow();
-    });
-    Panel.execMenuOnce("shieldLeftNavigator-tab-friend", () => {
-      return this.block_tab_friend();
-    });
-    Panel.execMenuOnce("shieldLeftNavigator-tab-user_self", () => {
-      return this.block_tab_user_self();
-    });
-    Panel.execMenuOnce("shieldLeftNavigator-tab-live", () => {
-      return this.block_tab_live();
-    });
-    Panel.execMenuOnce("shieldLeftNavigator-tab-vs", () => {
-      return this.block_tab_vs();
-    });
-    Panel.execMenuOnce("shieldLeftNavigator-tab-series", () => {
-      return this.block_tab_series();
-    });
-    Panel.execMenuOnce("shieldLeftNavigator-tab-microgame", () => {
-      return this.block_tab_microgame();
-    });
-    Panel.execMenuOnce("shieldLeftNavigator-tab-ai-search", () => {
-      return this.block_tab_ai_search();
-    });
-    Panel.execMenuOnce("shieldLeftNavigator-tab-activity", () => {
-      return this.block_tab_activity();
-    });
-    Panel.execMenuOnce("shieldLeftNavigator-panel-menu-setting", () => {
-      return this.block_panel_menu_setting();
-    });
-    Panel.execMenuOnce("shieldLeftNavigator-panel-menu-about", () => {
-      return this.block_panel_menu_about();
-    });
-    Panel.execMenuOnce("shieldLeftNavigator-panel-menu-q_a", () => {
-      return this.block_panel_menu_q_a();
-    });
-    Panel.execMenuOnce("shieldLeftNavigator-panel-menu-survey", () => {
-      return this.block_panel_menu_survey();
+    const featureList: { key: string; callback: () => any }[] = [
+      { key: "shieldLeftNavigator-tab-home", callback: () => this.block_tab_home() },
+      { key: "shieldLeftNavigator-tab-recommend", callback: () => this.block_tab_recommend() },
+      { key: "shieldLeftNavigator-tab-follow", callback: () => this.block_tab_follow() },
+      { key: "shieldLeftNavigator-tab-friend", callback: () => this.block_tab_friend() },
+      { key: "shieldLeftNavigator-tab-user_self", callback: () => this.block_tab_user_self() },
+      { key: "shieldLeftNavigator-tab-live", callback: () => this.block_tab_live() },
+      { key: "shieldLeftNavigator-tab-vs", callback: () => this.block_tab_vs() },
+      { key: "shieldLeftNavigator-tab-series", callback: () => this.block_tab_series() },
+      { key: "shieldLeftNavigator-tab-microgame", callback: () => this.block_tab_microgame() },
+      { key: "shieldLeftNavigator-tab-ai-search", callback: () => this.block_tab_ai_search() },
+      { key: "shieldLeftNavigator-tab-activity", callback: () => this.block_tab_activity() },
+      { key: "shieldLeftNavigator-panel-menu-setting", callback: () => this.block_panel_menu_setting() },
+      { key: "shieldLeftNavigator-panel-menu-about", callback: () => this.block_panel_menu_about() },
+      { key: "shieldLeftNavigator-panel-menu-q_a", callback: () => this.block_panel_menu_q_a() },
+      { key: "shieldLeftNavigator-panel-menu-survey", callback: () => this.block_panel_menu_survey() },
+    ];
+    featureList.forEach((item) => {
+      Panel.execMenuOnce(item.key, item.callback);
     });
   },
   /**

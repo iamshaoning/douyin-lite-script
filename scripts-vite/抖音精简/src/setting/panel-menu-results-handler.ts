@@ -5,6 +5,7 @@
  * 回调返回的函数视为卸载函数，同样在下次执行前统一调用。
  */
 import { removeStyle } from "@/core/dom";
+import { log } from "@/core/log";
 
 /** 菜单执行结果中的托管对象 */
 interface PanelMenuExecMenuResultInstance {
@@ -126,16 +127,6 @@ export class PanelMenuResultsHandler {
     return Boolean(this.#option.getValue(key));
   }
 
-  /**
-   * 已托管的资源数量（样式元素 + 卸载函数）
-   *
-   * 键处于启用状态时，若该值为 `0`，说明回调没有执行或没有返回任何可托管的内容，
-   * 即对应的功能实际上没有生效，可用于功能自检。
-   */
-  getStoredResourceCount(): number {
-    return this.#storeNodeList.length + this.#destroyFnList.length;
-  }
-
   /** 判断是否执行 */
   checkMenuExec(): boolean {
     if (typeof this.#option.checkExec === "function") {
@@ -156,7 +147,11 @@ export class PanelMenuResultsHandler {
   /** 执行卸载函数并清空 */
   execDestroyFnAndClear = () => {
     for (let index = this.#destroyFnList.length - 1; index >= 0; index--) {
-      this.#destroyFnList[index]();
+      try {
+        this.#destroyFnList[index]();
+      } catch (error) {
+        log.error("执行菜单卸载函数失败", error);
+      }
       this.#destroyFnList.splice(index, 1);
     }
   };

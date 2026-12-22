@@ -1,7 +1,7 @@
 /**
  * 视频播放器增强
  *
- * 提供暂停弹窗自动关闭、视频文案可选中、评论区时间跳转、
+ * 提供暂停弹窗自动关闭、评论区时间跳转、
  * 点赞/评论/收藏/分享完整数量显示以及指定清晰度等能力。
  */
 import { $, $$, DOMUtils, addStyle, isScriptNode } from "@/core/dom";
@@ -40,14 +40,10 @@ function parseDuration(duration: number) {
 }
 
 export const DouYinVideoPlayer = {
-  /** 「指定清晰度」是否已成功写入 sessionStorage */
-  $qualityApplied: false,
-  /** 「指定清晰度」是否已确认失败（配置的清晰度不在支持列表中，或写入未成功） */
-  $qualityFailed: false,
   init() {
     DOMUtils.onReady(() => {
-      // 清晰度只写入 sessionStorage，没有可托管的资源，因此用 `Panel.exec` 自定义执行判断注册，
-      // 功能自检才能发现它；不能用 `execMenuOnce`，其默认判断会把「智能」（值为 0）当成关闭，回调根本不执行
+      // 清晰度通过播放器菜单选择，没有可托管的资源，因此用 `Panel.exec` 自定义执行判断；
+      // 不能用 `execMenuOnce`，其默认判断会把「智能」（值为 0）当成关闭，回调根本不执行
       Panel.exec(
         "dy-video-chooseVideoDefinition",
         () => {
@@ -62,7 +58,7 @@ export const DouYinVideoPlayer = {
         // 换视频后需要重新写入清晰度，而 `once` 缓存会阻止回调重跑，因此监听 url 变化重载
         if (result) {
           Panel.addUrlChangeWithExecMenuOnceListener("dy-video-chooseVideoDefinition", () => {
-            result.reload();
+            return result.reload();
           });
         }
       });
@@ -80,10 +76,6 @@ export const DouYinVideoPlayer = {
         void 0,
         true
       );
-      // 该功能基于 document 事件委托 + 全局样式，节点被替换后依然有效，无需监听 url 变化
-      Panel.execMenuOnce("dy-video-allowSelectTitleText", () => {
-        return this.allowSelectTitleText();
-      });
       Panel.execMenuOnce(
         "dy-video-commentTimeJump",
         () => {
@@ -253,32 +245,6 @@ export const DouYinVideoPlayer = {
     ];
   },
   /**
-   * 解除视频文案复制限制
-   */
-  allowSelectTitleText() {
-    const listener = DOMUtils.on(
-      document,
-      ["pointerdown", "pointerup"],
-      '.video-info-detail[data-e2e="video-info"] .title[data-e2e="video-desc"]',
-      (evt) => {
-        DOMUtils.preventEvent(evt, true);
-      },
-      { capture: true, overrideTarget: false }
-    );
-
-    return [
-      addStyle(/*css*/ `
-      .video-info-detail[data-e2e="video-info"] .title[data-e2e="video-desc"]{
-        user-select: all !important;
-        pointer-events: auto !important;
-      }
-      `),
-      () => {
-        listener.off();
-      },
-    ];
-  },
-  /**
    * 评论区时间可跳转
    */
   commentTimeJump() {
@@ -300,15 +266,55 @@ export const DouYinVideoPlayer = {
     const timeRegExpSource = "\\d{1,2}:[0-5][0-9]:[0-5][0-9]|[0-5]?[0-9]:[0-5][0-9]";
     const timeRegExpSearch = new RegExp(timeRegExpSource);
     const timeRegExpGlobal = new RegExp(timeRegExpSource, "g");
+    /** 已处理评论 -> 上次处理时的文本内容，用于虚拟列表复用/内容变化后重新处理 */
+    const processedTextMap = new WeakMap<Element, string>();
+    /**
+     * 构建时间链接片段
+     *
+     * 评论内容是用户可控的，不能拼成 innerHTML 再解析，否则评论里的 `<img onerror>` 一类文本
+     * 会被当成 HTML 执行；这里只用文本节点和 textContent 构造。
+     */
+    const buildTimeFragment = (text: string) => {
+      const fragment = document.createDocumentFragment();
+      let lastIndex = 0;
+      let hasMatch = false;
+      timeRegExpGlobal.lastIndex = 0;
+      let match: RegExpExecArray | null;
+      while ((match = timeRegExpGlobal.exec(text)) != null) {
+        const timestamp = transformTime(match[0]);
+        if (timestamp == null) {
+          continue;
+        }
+        hasMatch = true;
+        if (match.index > lastIndex) {
+          fragment.append(document.createTextNode(text.slice(lastIndex, match.index)));
+        }
+        const $time = document.createElement("span");
+        $time.className = "dy-comment-time";
+        $time.setAttribute("data-time", String(timestamp));
+        $time.textContent = match[0];
+        fragment.append($time);
+        lastIndex = match.index + match[0].length;
+      }
+      if (!hasMatch) {
+        return null;
+      }
+      if (lastIndex < text.length) {
+        fragment.append(document.createTextNode(text.slice(lastIndex)));
+      }
+      return fragment;
+    };
     // 处理单个评论元素
     const processCommentElement = ($comment: Element) => {
-      // 检查是否已经处理过
-      if ($comment.hasAttribute("data-dy-time-processed")) {
+      // 虚拟列表会复用评论行，内容变化后必须重新处理；用文本内容作为签名
+      const commentText = $comment.textContent || "";
+      if (processedTextMap.get($comment) === commentText) {
         return;
       }
-
-      // 标记为已处理，避免重复处理
-      $comment.setAttribute("data-dy-time-processed", "true");
+      // 先还原上一次插入的时间 span，避免重复嵌套
+      $comment.querySelectorAll(".dy-comment-time").forEach(($time) => {
+        $time.replaceWith(document.createTextNode($time.textContent || ""));
+      });
 
       // 递归查找所有包含时间的文本节点
       const walker = document.createTreeWalker($comment, NodeFilter.SHOW_TEXT, {
@@ -332,30 +338,12 @@ export const DouYinVideoPlayer = {
       }
 
       textNodes.forEach((textNode) => {
-        const originalText = textNode.textContent || "";
-
-        let hasTimeMatch = false;
-        const processedText = originalText.replace(timeRegExpGlobal, (match) => {
-          const timestamp = transformTime(match);
-          if (typeof timestamp === "number" && !isNaN(timestamp)) {
-            hasTimeMatch = true;
-            return `<span class="dy-comment-time" data-time="${timestamp}">${match}</span>`;
-          }
-          return match;
-        });
-
-        // 只有当文本实际发生变化时才替换
-        if (hasTimeMatch && processedText !== originalText) {
-          const wrapper = DOMUtils.createElement("span", {
-            innerHTML: processedText,
-          });
-
-          const parent = textNode.parentNode;
-          if (parent) {
-            parent.replaceChild(wrapper, textNode);
-          }
+        const fragment = buildTimeFragment(textNode.textContent || "");
+        if (fragment != null) {
+          textNode.replaceWith(fragment);
         }
       });
+      processedTextMap.set($comment, $comment.textContent || commentText);
     };
     // 点击时间戳处理
     const handleTimeClick = (event: Event, $click?: HTMLElement) => {
@@ -374,7 +362,9 @@ export const DouYinVideoPlayer = {
             toast.error("未找到视频容器");
             return;
           }
-          $video = $videoContainer.querySelector<HTMLVideoElement>('[data-e2e="player-container"] video');
+          $video =
+            $videoContainer.querySelector<HTMLVideoElement>('[data-e2e="player-container"] video') ??
+            $videoContainer.querySelector<HTMLVideoElement>("video");
         } else {
           const $videoContainer = $click.closest(".sliderVideo") || $click.closest('[data-e2e="feed-active-video"]');
           if (!$videoContainer) {
@@ -403,7 +393,7 @@ export const DouYinVideoPlayer = {
     // 只观察评论区，评论区滚动时变动频繁，加锁限频避免高频全量扫描
     const lockFn = new utils.LockFunction(() => {
       if (DouYinRouter.isLive()) return;
-      const $commentItems = $$('[data-e2e="comment-item"]:not([data-dy-time-processed])');
+      const $commentItems = $$('[data-e2e="comment-item"]');
       $commentItems.forEach(($commentItem) => {
         processCommentElement($commentItem);
       });
@@ -439,11 +429,8 @@ export const DouYinVideoPlayer = {
         clearInterval(timer);
         listener.off();
         observer?.disconnect();
-        $$('[data-e2e="comment-item"][data-dy-time-processed]').forEach(($commentItem) => {
-          $commentItem.removeAttribute("data-dy-time-processed");
-        });
         $$('[data-e2e="comment-item"] .dy-comment-time').forEach(($time) => {
-          DOMUtils.html($time, DOMUtils.text($time));
+          $time.replaceWith(document.createTextNode($time.textContent || ""));
         });
       },
     ];
@@ -452,12 +439,28 @@ export const DouYinVideoPlayer = {
    * 显示点赞、评论、收藏、分享的具体数量
    */
   showCompleteLikeCommentCollectShareCount() {
+    /** 已经记录过失败日志的容器，避免定时刷新时反复刷日志 */
+    const failedContainers = new WeakSet<Element>();
+    /** 只在值变化时写 DOM，避免定时刷新产生无意义的属性变更 */
+    const setTextIfChanged = ($el: HTMLElement | null | undefined, value: unknown) => {
+      if ($el == null || value == null) {
+        return false;
+      }
+      const text = String(value);
+      if (DOMUtils.text($el) !== text) {
+        DOMUtils.text($el, text);
+      }
+      return true;
+    };
     // 只观察承载视频卡片的容器，避免页面任一变动都触发回调
     const lockFn = new utils.LockFunction(() => {
-      [...$$(".basePlayerContainer:not([data-show-full-count])")].forEach(($basePlayerContainer) => {
+      [...$$(".basePlayerContainer")].forEach(($basePlayerContainer) => {
         const basePlayerContainerReactFiber = utils.getReactInstance($basePlayerContainer)?.reactFiber;
         if (!basePlayerContainerReactFiber) {
-          log.error("获取rectFiber属性失败", { $basePlayerContainer, basePlayerContainerReactFiber });
+          if (!failedContainers.has($basePlayerContainer)) {
+            failedContainers.add($basePlayerContainer);
+            log.error("获取rectFiber属性失败", { $basePlayerContainer, basePlayerContainerReactFiber });
+          }
           return;
         }
         const awemeInfo = utils.queryProperty<DouYinVideoAwemeInfoWithDOM>(basePlayerContainerReactFiber, (target) => {
@@ -488,12 +491,18 @@ export const DouYinVideoPlayer = {
           }
         });
         if (!awemeInfo) {
-          log.error("获取awemeInfo属性失败", { $basePlayerContainer, basePlayerContainerReactFiber });
+          if (!failedContainers.has($basePlayerContainer)) {
+            failedContainers.add($basePlayerContainer);
+            log.error("获取awemeInfo属性失败", { $basePlayerContainer, basePlayerContainerReactFiber });
+          }
           return;
         }
         const stats = (awemeInfo as Partial<DouYinVideoAwemeInfoWithDOM>).stats;
         if (!stats) {
-          log.error("获取stats属性失败", { $basePlayerContainer, awemeInfo });
+          if (!failedContainers.has($basePlayerContainer)) {
+            failedContainers.add($basePlayerContainer);
+            log.error("获取stats属性失败", { $basePlayerContainer, awemeInfo });
+          }
           return;
         }
 
@@ -534,29 +543,36 @@ export const DouYinVideoPlayer = {
         // 至少写入一项后才打标记：四项都没找到说明选择器可能已失效（如页面改版），
         // 不打标记则后续 DOM 变动时仍会重试，而不是永久沉默
         let hasApplied = false;
-        if ($digg) {
-          DOMUtils.text($digg, stats.diggCount);
+        if (setTextIfChanged($digg, stats.diggCount)) {
           hasApplied = true;
         }
-        if ($comment) {
-          DOMUtils.text($comment, stats.commentCount);
+        if (setTextIfChanged($comment, stats.commentCount)) {
           hasApplied = true;
         }
-        if ($collect) {
-          DOMUtils.text($collect, stats.collectCount);
+        if (setTextIfChanged($collect, stats.collectCount)) {
           hasApplied = true;
         }
-        if ($share) {
-          DOMUtils.text($share, stats.shareCount);
+        if (setTextIfChanged($share, stats.shareCount)) {
           hasApplied = true;
         }
         if (!hasApplied) {
-          log.error("未找到点赞/评论/收藏/分享数量元素", { $basePlayerContainer });
+          if (!failedContainers.has($basePlayerContainer)) {
+            failedContainers.add($basePlayerContainer);
+            log.error("未找到点赞/评论/收藏/分享数量元素", { $basePlayerContainer });
+          }
           return;
         }
+        failedContainers.delete($basePlayerContainer);
         $basePlayerContainer.setAttribute("data-show-full-count", "true");
       });
     }, 400);
+    // 点赞/评论数会变化，低频刷新一次，避免显示首次渲染时的旧值
+    const refreshTimer = setInterval(() => {
+      if (document.hidden) {
+        return;
+      }
+      lockFn.run();
+    }, 2000);
     const observer = utils.mutationObserverBySelector(["#slidelist", '[data-e2e="video-detail"]'], {
       config: {
         subtree: true,
@@ -569,6 +585,7 @@ export const DouYinVideoPlayer = {
     });
 
     return () => {
+      clearInterval(refreshTimer);
       observer?.disconnect();
       // 清掉标记，重新开启功能时才会重新处理（关闭功能不还原已显示的数字）
       $$(".basePlayerContainer[data-show-full-count]").forEach(($basePlayerContainer) => {
@@ -600,14 +617,16 @@ export const DouYinVideoPlayer = {
     const maxHeight = maxHeightMap[mode];
     if (maxHeight == null) {
       // 「无」或未知档位，不使用该功能
-      DouYinVideoPlayer.$qualityApplied = false;
-      DouYinVideoPlayer.$qualityFailed = false;
       return;
     }
     /** 清晰度菜单按钮（不同版本播放器分别是 xg-icon / dy-icon） */
     const MENU_SELECTOR = "xg-icon.xgplayer-playclarity-setting, dy-icon.douyin-player-playclarity-setting";
     /** 菜单内的清晰度选项 */
     const OPTION_SELECTOR = ".gear .virtual > .item";
+    /** 播放中是否允许切换清晰度（关闭时避免视频切断重载） */
+    const PLAYING_SWITCH_KEY = "dy-video-chooseVideoDefinition-playing-switch";
+    /** 取清晰度菜单所在的播放器 */
+    const getPlayer = ($menu: Element) => $menu.closest<HTMLElement>(".xgplayer, .douyin-player, .basePlayerContainer");
     /** 档位名称 -> 像素高度（没有像素标识时作为兜底） */
     const namedHeights = new Map<string, number>([
       ["2K", 1440],
@@ -641,8 +660,6 @@ export const DouYinVideoPlayer = {
     };
     /** 获取当前正在观看的播放器的清晰度菜单 */
     const getActiveMenu = (): HTMLElement | null => {
-      const getPlayer = ($menu: Element) =>
-        $menu.closest<HTMLElement>(".xgplayer, .douyin-player, .basePlayerContainer");
       /** 播放器是否在视口内（排除预加载的离屏播放器） */
       const isInViewport = ($player: HTMLElement) => {
         const rect = $player.getBoundingClientRect();
@@ -680,10 +697,18 @@ export const DouYinVideoPlayer = {
       { key: string; manual: boolean; target: string; attempts: number; retryAt: number }
     >();
     const getState = ($menu: Element) => {
-      const key =
-        Array.from($menu.classList).find((name) => name.includes("playclarity-setting-unique-")) ??
-        $menu.closest("[data-e2e-vid]")?.getAttribute("data-e2e-vid") ??
-        location.href;
+      const $slide = $menu.closest<HTMLElement>(
+        '[data-e2e="feed-active-video"], [data-e2e="feed-video"], [data-e2e="video-detail"]'
+      );
+      const videoKey = String($slide?.className || "").match(/video_\d+/)?.[0];
+      const key = [
+        Array.from($menu.classList).find((name) => name.includes("playclarity-setting-unique-")),
+        $menu.closest("[data-e2e-vid]")?.getAttribute("data-e2e-vid"),
+        videoKey,
+        location.href,
+      ]
+        .filter((item) => item != null && item !== "")
+        .join("|");
       let state = stateMap.get($menu);
       if (state == null || state.key !== key) {
         state = { key, manual: false, target: "", attempts: 0, retryAt: 0 };
@@ -691,11 +716,8 @@ export const DouYinVideoPlayer = {
       }
       return state;
     };
-    /** 应用清晰度 */
-    const apply = () => {
-      if (document.hidden) return;
-      const $menu = getActiveMenu();
-      if ($menu == null) return;
+    /** 尝试对单个菜单应用清晰度 */
+    const tryApplyMenu = ($menu: HTMLElement, allowPlaying: boolean) => {
       const state = getState($menu);
       if (state.manual) return;
       const $best = $$<HTMLElement>(OPTION_SELECTOR, $menu)
@@ -709,8 +731,12 @@ export const DouYinVideoPlayer = {
         .sort((a, b) => b.height - a.height || Number(a.hdr) - Number(b.hdr))[0];
       if ($best == null) return;
       if ($best.$item.classList.contains("selected")) {
-        DouYinVideoPlayer.$qualityApplied = true;
-        DouYinVideoPlayer.$qualityFailed = false;
+        return;
+      }
+      // 播放中切换清晰度会让播放器切断重载；默认只在暂停/未播放时切换。
+      // 需要立即切换的用户可以在设置里开启「播放中允许切换清晰度」。
+      const $video = getPlayer($menu)?.querySelector("video");
+      if (!allowPlaying && $video != null && !$video.paused && !Panel.getValue<boolean>(PLAYING_SWITCH_KEY)) {
         return;
       }
       const label = ($best.$item.textContent || "").trim();
@@ -723,9 +749,40 @@ export const DouYinVideoPlayer = {
       state.attempts++;
       state.retryAt = performance.now() + 2500;
       $best.$item.click();
-      DouYinVideoPlayer.$qualityApplied = true;
-      DouYinVideoPlayer.$qualityFailed = false;
-      log.success("设置当前视频的清晰度: " + label);
+      log.success("设置视频清晰度: " + label);
+    };
+    /** 应用到当前正在观看的播放器 */
+    const apply = () => {
+      if (document.hidden) return;
+      const $menu = getActiveMenu();
+      if ($menu != null) {
+        tryApplyMenu($menu, false);
+      }
+    };
+    /**
+     * 提前设置信息流里尚未播放的预加载播放器
+     *
+     * 下一条视频通常已经预加载并处于暂停状态；在它切到前台/起播前设置好清晰度，
+     * 可以避免“刷到下一个视频时再切换”造成的中断。
+     */
+    const applyPreloaded = () => {
+      if (document.hidden) return;
+      const $activeMenu = getActiveMenu();
+      $$<HTMLElement>(MENU_SELECTOR).forEach(($menu) => {
+        if ($menu === $activeMenu || $menu.closest('[data-e2e="feed-live"]')) return;
+        if ($menu.closest('[data-e2e="feed-video"], [data-e2e="feed-active-video"]') == null) return;
+        const $player = getPlayer($menu);
+        const rect = $player?.getBoundingClientRect();
+        // 只处理下方待播的预加载播放器；上方已看过的视频切换清晰度会重载并丢失进度
+        if ($player == null || rect == null || rect.height <= 0 || rect.top < 0) return;
+        const $video = $player.querySelector("video");
+        if ($video == null || !$video.paused) return;
+        tryApplyMenu($menu, true);
+      });
+    };
+    const applyAll = () => {
+      apply();
+      applyPreloaded();
     };
     // 用户手动点过清晰度选项后，不再自动接管该播放器
     const manualListener = DOMUtils.on(
@@ -740,10 +797,33 @@ export const DouYinVideoPlayer = {
       },
       { capture: true, overrideTarget: false }
     );
-    const playingListener = DOMUtils.on(document, "playing", apply, { capture: true });
-    const visibilityListener = DOMUtils.on(document, "visibilitychange", apply);
-    apply();
-    const timer = window.setInterval(apply, 1000);
-    return [manualListener.off, playingListener.off, visibilityListener.off, () => window.clearInterval(timer)];
+    const playingListener = DOMUtils.on(document, "playing", applyAll, { capture: true });
+    const loadedMetadataListener = DOMUtils.on(document, "loadedmetadata", applyAll, { capture: true });
+    const canPlayListener = DOMUtils.on(document, "canplay", applyAll, { capture: true });
+    const pauseListener = DOMUtils.on(document, "pause", applyAll, { capture: true });
+    const endedListener = DOMUtils.on(document, "ended", applyAll, { capture: true });
+    const visibilityListener = DOMUtils.on(document, "visibilitychange", applyAll);
+    // 菜单/选项一出现就尝试应用，尽量赶在视频真正开始播放前完成，避免首次打开时的切换中断
+    const menuObserver = utils.mutationObserverBySelector([MENU_SELECTOR], {
+      config: {
+        childList: true,
+        subtree: true,
+      },
+      immediate: true,
+      callback: () => applyAll(),
+    });
+    applyAll();
+    const timer = window.setInterval(applyAll, 1000);
+    return [
+      manualListener.off,
+      playingListener.off,
+      loadedMetadataListener.off,
+      canPlayListener.off,
+      pauseListener.off,
+      endedListener.off,
+      visibilityListener.off,
+      () => menuObserver?.disconnect(),
+      () => window.clearInterval(timer),
+    ];
   },
 };
