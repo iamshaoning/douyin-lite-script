@@ -306,9 +306,12 @@ export const DouYinVideoPlayer = {
     };
     // 处理单个评论元素
     const processCommentElement = ($comment: Element) => {
-      // 虚拟列表会复用评论行，内容变化后必须重新处理；用文本内容作为签名
+      // 虚拟列表会复用评论行，内容变化后必须重新处理；用「时间链接数量 + 文本内容」作为签名，
+      // 这样评论区被框架重新渲染、链接 span 被冲掉（文本没变）时也能重新补上
       const commentText = $comment.textContent || "";
-      if (processedTextMap.get($comment) === commentText) {
+      const timeSpanCount = $comment.querySelectorAll(".dy-comment-time").length;
+      const signature = `${timeSpanCount}|${commentText}`;
+      if (processedTextMap.get($comment) === signature) {
         return;
       }
       // 先还原上一次插入的时间 span，避免重复嵌套
@@ -343,7 +346,35 @@ export const DouYinVideoPlayer = {
           textNode.replaceWith(fragment);
         }
       });
-      processedTextMap.set($comment, $comment.textContent || commentText);
+      processedTextMap.set(
+        $comment,
+        `${$comment.querySelectorAll(".dy-comment-time").length}|${$comment.textContent || commentText}`
+      );
+    };
+    /** 从容器里挑出当前正在看的视频：优先视口内、正在播放的，避免误取预加载或离屏的视频 */
+    const pickVideo = (root: ParentNode | null | undefined): HTMLVideoElement | null => {
+      if (root == null) {
+        return null;
+      }
+      const videoList = Array.from(root.querySelectorAll<HTMLVideoElement>("video"));
+      const visibleList = videoList.filter(($video) => {
+        const rect = $video.getBoundingClientRect();
+        return (
+          rect.width > 0 &&
+          rect.height > 0 &&
+          rect.bottom > 0 &&
+          rect.top < window.innerHeight &&
+          rect.right > 0 &&
+          rect.left < window.innerWidth
+        );
+      });
+      return (
+        visibleList.find(($video) => !$video.paused) ??
+        visibleList[0] ??
+        videoList.find(($video) => !$video.paused) ??
+        videoList[0] ??
+        null
+      );
     };
     // 点击时间戳处理
     const handleTimeClick = (event: Event, $click?: HTMLElement) => {
@@ -358,31 +389,30 @@ export const DouYinVideoPlayer = {
         if (DouYinRouter.isVideo()) {
           // 单个video下
           const $videoContainer = $click.closest('[data-e2e="video-detail"]');
-          if (!$videoContainer) {
-            toast.error("未找到视频容器");
-            return;
-          }
           $video =
-            $videoContainer.querySelector<HTMLVideoElement>('[data-e2e="player-container"] video') ??
-            $videoContainer.querySelector<HTMLVideoElement>("video");
+            pickVideo($videoContainer?.querySelector('[data-e2e="player-container"]')) ??
+            pickVideo($videoContainer) ??
+            pickVideo(document.querySelector('[data-e2e="video-detail"]')) ??
+            pickVideo(document);
         } else {
-          const $videoContainer = $click.closest(".sliderVideo") || $click.closest('[data-e2e="feed-active-video"]');
-          if (!$videoContainer) {
-            toast.error("未找到视频容器");
-            return;
-          }
-          $video = $videoContainer.querySelector<HTMLVideoElement>("video");
+          // 评论面板可能嵌在视频容器内，也可能挂在页面级浮层里，逐级兜底
+          $video =
+            pickVideo($click.closest(".sliderVideo")) ??
+            pickVideo($click.closest('[data-e2e="feed-active-video"]')) ??
+            pickVideo(document.querySelector('[data-e2e="feed-active-video"]')) ??
+            pickVideo(document);
         }
         if (!$video) {
           toast.error("未找到视频元素");
           return;
         }
         const jumpTimeDurationStr = parseDuration(jumpTimeDuration);
-        if (jumpTimeDuration > $video.duration) {
+        if (Number.isFinite($video.duration) && jumpTimeDuration > $video.duration) {
           toast.error(`该跳转时间超出视频最大播放时长: ${timeStr} => ${jumpTimeDurationStr}`);
           return;
         }
         $video.currentTime = jumpTimeDuration;
+        log.success(`跳转时间至: ${timeStr} => ${jumpTimeDurationStr}`);
       }
     };
     // 添加点击事件监听
