@@ -20,6 +20,7 @@ import { DouYinLive } from "@/main/live/douyin-live";
 import { DouYinNote } from "@/main/note/douyin-note";
 import { DouYinUser } from "@/main/user/douyin-user";
 import { DouYinVideo } from "@/main/video/douyin-video";
+import { DouYinVideoCommentShareHover } from "@/main/video/douyin-video-comment-share-hover";
 import { DouYinVideoCommentUserMenu } from "@/main/video/douyin-video-comment-user-menu";
 import { DouYinPlayerContextMenu } from "@/main/video/douyin-player-context-menu";
 import { DouYinVideoPlayer } from "@/main/video/player/douyin-video-player";
@@ -62,6 +63,8 @@ export const DouYin = {
     } else if (DouYinRouter.isIndex()) {
       // 视频评论区的用户名点击，改为弹出「进主页 / 屏蔽 TA」小菜单
       DouYinVideoCommentUserMenu.init();
+      // 评论区「分享」面板与按钮之间有空白时，避免鼠标移向面板途中被误判离开而关闭
+      DouYinVideoCommentShareHover.init();
       // 抖音精选是瀑布流列表页，没有播放器容器，无需初始化播放器增强模块
       if (!DouYinRouter.isJingxuan()) {
         DouYinVideoPlayer.init();
