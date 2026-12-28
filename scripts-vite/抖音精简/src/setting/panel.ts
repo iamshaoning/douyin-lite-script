@@ -98,6 +98,8 @@ class PanelClass {
   #session: PanelSession | null = null;
   /** 设置界面的内存导航栈（deepMenu） */
   #navStack: { text: string; views: PanelViewConfig[] }[] = [];
+  /** 已包装过 clear 以清理 URL 变化监听的结果，避免重复调用 execMenuOnce 时层层包装 */
+  #urlChangeClearHookedSet = new WeakSet<OnceExecMenuStoreData>();
 
   /** 注册设置分类 */
   addContentConfig(config: PanelContentConfig | PanelContentConfig[]) {
@@ -313,6 +315,15 @@ class PanelClass {
       const urlChangeCallback = () => result.reload();
       this.removeUrlChangeWithExecMenuOnceListener(key);
       this.addUrlChangeWithExecMenuOnceListener(key, urlChangeCallback);
+      // clear 时同步移除 URL 变化重载监听，避免清理后仍被重载
+      if (!this.#urlChangeClearHookedSet.has(result)) {
+        this.#urlChangeClearHookedSet.add(result);
+        const originClear = result.clear.bind(result);
+        result.clear = () => {
+          this.removeUrlChangeWithExecMenuOnceListener(key);
+          originClear();
+        };
+      }
     }
     return result;
   }

@@ -29,7 +29,20 @@ export const DouYinRouter = {
    * 直播
    */
   isLive(href?: string) {
-    return parseURL(href).hostname === "live.douyin.com" || this.isFollowLive(href) || this.isRootLive(href);
+    return (
+      parseURL(href).hostname === "live.douyin.com" ||
+      this.isFollowLive(href) ||
+      this.isRootLive(href) ||
+      this.isPortalLive(href)
+    );
+  },
+  /**
+   * 用户主页浮层打开的直播间
+   *
+   * + 主站域名且携带 live_web_rid 查询参数
+   */
+  isPortalLive(href?: string) {
+    return this.isIndex(href) && parseURL(href).searchParams.has("live_web_rid");
   },
   /**
    * 直播用户中心
